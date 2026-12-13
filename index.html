@@ -615,6 +615,20 @@
   .steal-num{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
   @media(max-width:640px){.score-dots{letter-spacing:1px;font-size:.85rem}}
 
+  /* ---------- club crests: original monogram shields made for this project (identification only, not official badges) ---------- */
+  .crest{
+    display:inline-flex;align-items:center;justify-content:center;width:23px;height:27px;flex:none;
+    margin-right:8px;vertical-align:-8px;color:#fff;
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.5rem;font-weight:700;letter-spacing:.02em;
+    clip-path:polygon(50% 0,100% 14%,100% 60%,50% 100%,0 60%,0 14%);
+  }
+  .legal-block{border:1.5px solid var(--line-strong);border-radius:16px;padding:18px 20px;margin:0 0 18px;background:var(--surface)}
+  .legal-block h3{margin:0 0 8px}
+  .legal-block p{margin:0 0 8px}
+  .legal-block p:last-child{margin-bottom:0}
+  .run-label{border:1.5px dashed var(--amber-line);background:var(--amber-bg);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:.9rem;color:var(--ink-2)}
+  .run-label strong{color:var(--ink)}
+
   footer{margin-top:44px;background:var(--band)}
   footer .wrap{padding-top:30px;padding-bottom:36px}
   footer h3{margin:0 0 8px;font-size:.98rem}
@@ -803,7 +817,8 @@
   <section class="page" id="page-prediction" role="tabpanel" aria-labelledby="btn-prediction">
     <div class="page-head">
       <h2>Prediction Engine</h2>
-      <p>A Poisson goals model built on 2025/26 attack and defence rates. It prices any fixture and simulates the full season 10,000 times, so a club can see its title, top-four and relegation odds rather than a single guessed table.</p>
+      <p>A Poisson goals model built on 2025/26 attack and defence rates. It estimates any fixture and simulates the full season 10,000 times, so a club can see its title, top-four and relegation probabilities rather than a single guessed table.</p>
+      <p style="margin-top:10px"><strong>These are model probabilities, not betting odds. This dashboard contains no betting, no bookmaker and no betting advice.</strong></p>
     </div>
 
     <div class="finding rv">
@@ -853,7 +868,7 @@
 
     <div class="panel rv">
       <div class="panel-head"><h3>Matchup explorer</h3><span class="tag tag-modelled">Modelled</span></div>
-      <p class="sub">Pick any fixture. The engine prices it live in your browser using the same Poisson model: win, draw and loss probabilities, expected goals, and the single most likely scoreline.</p>
+      <p class="sub">Pick any fixture. The engine estimates it live in your browser using the same Poisson model: win, draw and loss probabilities, expected goals, and the single most likely scoreline.</p>
       <div class="matchup-controls">
         <div><label for="homeSel">Home team</label><div class="sel-wrap"><select id="homeSel"></select><svg class="sel-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></div></div>
         <div class="vs" aria-hidden="true">vs</div>
@@ -867,7 +882,7 @@
       <p class="score-line" id="scoreLine"></p>
       <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="detail"><div class="detail-in"><div class="detail-body">
-        <p>The price updates the moment either team changes — no stored table is being looked up. <strong>Check it against the stored model run:</strong> Al-Nassr at home to Al-Hilal prices at 45.8% / 24.9% / 29.4%, expected goals 1.58–1.21, most likely score 1–1 (11.8%). Al-Riyadh at home to Al-Nassr prices at 5.2% / 11.0% / 83.7%. The live engine and the stored run agree, because both use the same rates and factors.</p>
+        <p>The estimate updates the moment either team changes — no stored table is being looked up. <strong>Check it against the stored model run:</strong> Al-Nassr at home to Al-Hilal is estimated at 45.8% / 24.9% / 29.4%, expected goals 1.58–1.21, most likely score 1–1 (11.8%). Al-Riyadh at home to Al-Nassr is estimated at 5.2% / 11.0% / 83.7%. The live engine and the stored run agree, because both use the same rates and factors.</p>
       </div></div></div>
       <p class="source-note"><strong>Stored run:</strong> <span class="mono">prediction_engine_matchups.csv</span>, model run Dec 2026.</p>
     </div>
@@ -900,7 +915,7 @@
   <section class="page" id="page-forecast" role="tabpanel" aria-labelledby="btn-forecast">
     <div class="page-head">
       <h2>2026/27 Forecast: 100,000 simulations</h2>
-      <p>The Prediction Engine pointed at the season being played now. The same Poisson model runs the full 2026/27 campaign 100,000 times — ten times the 2025/26 run — so the title, top-four and relegation odds for this season rest on a far larger sample.</p>
+      <p>The Prediction Engine pointed at the season being played now. The same Poisson model runs the full 2026/27 campaign 100,000 times — ten times the 2025/26 run — so the title, top-four and relegation probabilities for this season rest on a far larger sample. These are model probabilities, not betting odds.</p>
     </div>
 
     <div class="panel rv">
@@ -918,7 +933,7 @@
 
     <div class="finding rv">
       <span class="flab">Finding · Modelled</span>
-      <blockquote>In 100,000 simulated 2026/27 seasons, Al-Nassr win the title 44.9% of the time and Al-Hilal 32.9%. The same four clubs as last season hold 100.0% of the title probability. At the bottom, Al-Okhdood (88.0%) and Al-Najma (83.5%) are relegated in more than four simulations out of five.</blockquote>
+      <blockquote>In 100,000 simulated 2026/27 seasons, Al-Nassr win the title 44.9% of the time and Al-Hilal 32.9%. The same four clubs as last season hold 100.0% of the title probability. At the bottom, the three promoted clubs — Abha, Al-Faisaly and Al-Diriyah, modelled at league-average replacement level, because no measured SPL rates exist for them — carry the highest relegation probabilities, led by Al-Diriyah, the First Division play-off winner, at 73.5%.</blockquote>
       <div class="finding-actions">
         <button class="like-btn" type="button" data-like aria-pressed="false">
           <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="heart-fill" d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.3C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>
@@ -931,7 +946,7 @@
       <h3>Method <span class="tag tag-modelled">Modelled</span></h3>
       <p>Identical engine to page 01: each fixture's expected goals combine the home club's attack rate with the away club's defensive rate, with home factor 1.12 and away factor 0.89, and goals are drawn from a Poisson distribution. Two things change for 2026/27. First, the run is <strong>100,000 full seasons</strong> instead of 10,000, which tightens every probability. Second, team rates are the measured 2025/26 rates scaled by <strong>0.984</strong>, the ratio of this season's measured scoring (394 goals in 133 matches, 2.96 per match) to last season's (3.01 per match).</p>
       <span class="formula">2026/27 rate = 2025/26 measured rate × (2.96 ÷ 3.01) · 100,000 seasons simulated</span>
-      <p>Two honest limits. First, strengths are carried from last season's measured rates: the model does not condition on the full current table, because a verified per-team 2026/27 table was not available at build time — only the snapshot anchors above. Second, the model's field is the 18 clubs it holds measured rates for; it has no measured rates for the promoted clubs, so read the bottom of the table as the model's view of the weakest measured strengths, not as a verdict on any specific promoted side.</p>
+      <p>Two honest limits. First, strengths are carried from last season's measured rates: the model does not condition on the full current table, because a verified per-team 2026/27 table was not available at build time — only the snapshot anchors above. Second, the field is the 2026/27 field: the 15 clubs that stayed up from 2025/26 plus the three clubs promoted from the First Division League. <strong>Damac, Al-Okhdood and Al-Najma were relegated in 2025/26 and are not in this run.</strong> The promoted clubs are named: <strong>Abha</strong>, First Division champions, promoted 11 May 2026; <strong>Al-Faisaly</strong>, runners-up, promoted 20 May 2026; and <strong>Al-Diriyah</strong>, play-off winners, promoted 28 May 2026. They have no measured SPL rates, so each is modelled at league-average replacement level — attack and defence set to the league average, scaled by 0.984 like every other rate. Their probabilities show what a league-average newcomer faces; they are not a judgement on any of the three clubs. Source for the promoted clubs and dates: Wikipedia, 2026-27 Saudi Pro League, verified 13 Dec 2026.</p>
     </div>
 
     <div class="grid grid-2">
@@ -947,10 +962,12 @@
       </div>
       <div class="panel rv">
         <div class="panel-head"><h3>Run it yourself, live</h3><span class="tag tag-modelled">Modelled</span></div>
-        <p class="sub">The same model, running on this device in your browser. Press run and watch the title odds settle as the simulations accumulate, up to the full 100,000.</p>
+        <p class="sub">The same model, running on this device in your browser. Press run and watch the title probabilities settle as the simulations accumulate, up to the full 100,000.</p>
         <p class="run-status" id="runStatus">Not run yet on this device. The stored run above used the identical model and rates.</p>
         <div class="track run-track"><div class="fill" id="runProg" style="width:0%"></div></div>
         <div class="bars" id="liveBars27"></div>
+        <p style="margin:18px 0 8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Live relegation risk — promoted clubs, at league-average replacement level</p>
+        <div class="bars" id="liveRelBars27"></div>
         <div class="action-row" style="margin:16px 0 0">
           <button class="btn" id="runSim27" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
@@ -968,6 +985,7 @@
     <div class="panel rv">
       <div class="panel-head"><h3>Full forecast table 2026/27</h3><span class="tag tag-modelled">Modelled</span></div>
       <p class="sub">100,000 simulated seasons. Mean points are full-season model means, not a projection from the current table: the season is roughly 15 rounds in, so compare the order with the snapshot, not the totals.</p>
+      <p class="run-label"><strong>Run label — read this with the table:</strong> 2026/27 forecast, 100,000 simulations, run Dec 2026. Field: the full 18 clubs — the 15 that stayed up from 2025/26 plus the 3 promoted from the First Division League, each modelled at league-average replacement level: <strong>Abha</strong> (First Division champions, promoted 11 May 2026), <strong>Al-Faisaly</strong> (runners-up, promoted 20 May 2026) and <strong>Al-Diriyah</strong> (play-off winners, promoted 28 May 2026). Damac, Al-Okhdood and Al-Najma (relegated in 2025/26) are excluded. Promoted clubs, dates and source: Wikipedia, 2026-27 Saudi Pro League, verified 13 Dec 2026. Strengths are measured 2025/26 rates scaled by 0.984; the run does not condition on the full current 2026/27 table. These are model probabilities, not betting odds.</p>
       <div class="table-scroll">
         <table class="stack" id="simTable27">
           <thead><tr><th>Team</th><th>Title %</th><th>Top 4 %</th><th>Relegated %</th><th>Mean pts</th></tr></thead>
@@ -976,7 +994,7 @@
       </div>
       <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="detail"><div class="detail-in"><div class="detail-body">
-        <p>The relegation line is where the bigger run changes the reading most: with 100,000 seasons, the drop is concentrated, not spread — <strong>Al-Okhdood 88.0% and Al-Najma 83.5%</strong>, then a gap to Al-Riyadh at 39.9%. And the model's mean-points order puts Al-Nassr (81.3) ahead of Al-Hilal (79.9) across a full season, while the measured table has them level with Al-Hilal holding a game in hand. Both statements are shown because both are true of their own basis: rates versus points banked.</p>
+        <p>The relegation line is where the field correction changes the reading most: the three relegated 2025/26 clubs are out of this run entirely, and the drop now falls on the three promoted clubs modelled at replacement level — <strong>Al-Diriyah (play-off winners) 73.5%, Al-Faisaly (runners-up) 68.0%, Abha (champions) 60.5%</strong> — then a gap to Al-Riyadh at 39.9%, the weakest returning club. And the model's mean-points order puts Al-Nassr (81.3) ahead of Al-Hilal (79.9) across a full season, while the measured table has them level with Al-Hilal holding a game in hand. Both statements are shown because both are true of their own basis: rates versus points banked.</p>
       </div></div></div>
       <div class="action-row" style="margin:14px 0 0">
         <button class="btn btn-ghost btn-sm" type="button" data-dl="sim27">
@@ -1013,6 +1031,7 @@
       <ul>
         <li>Top scorer 2025/26: Julián Quiñones, 33 goals. Ivan Toney second on 32 (one other source lists 31; the gap is flagged, not hidden).</li>
         <li>Most assists: João Félix, 13, which is why a 20-goal season scores 59.5, third overall.</li>
+        <li>Club shown for every player is the single club he represented in the 2025/26 data, checked against FBref squad listings read 13 Dec 2026. Karim Benzema: <strong>Al-Ittihad</strong> (verified 13 Dec 2026) — an earlier draft listed two clubs; that was an error and is corrected here and in the downloadable CSV.</li>
       </ul>
     </div>
 
@@ -1169,7 +1188,7 @@
       <p>Each team's estimated xG per match is its scoring rate against a league-average opponent, and estimated xG against is its concession rate on the same basis, both derived from measured 2025/26 goals for and against. The estimates feed the Prediction Engine on page 01.</p>
       <ul>
         <li><strong>Not shot-level xG.</strong> A true xG model scores every shot by location, angle and situation. That data was not available from a verified SPL source, so it is not presented here as measured, estimated or otherwise.</li>
-        <li><strong>What the estimates can do:</strong> rank teams' underlying strength, price fixtures, and flag where a table position rests on an unsustainable rate.</li>
+        <li><strong>What the estimates can do:</strong> rank teams' underlying strength, estimate fixtures, and flag where a table position rests on an unsustainable rate.</li>
         <li><strong>What they cannot do:</strong> judge a single striker's finishing. That needs the shot data.</li>
       </ul>
     </div>
@@ -1268,6 +1287,7 @@
         <p><strong>Data capture:</strong> Top-5 leagues publish ~3.5m data points per match from optical tracking at 25 fps. SPL public data is event + table level (FBref, Sportsmole) — no public tracking feed was verified.</p>
         <p><strong>Club access:</strong> La Liga scores 5 because Mediacoach gives all 42 clubs in the top two divisions the same tool. Premier League scores 3: central Tracab tracking is shared, but the best models stay private to rich clubs.</p>
         <p><strong>Fan product &amp; AI:</strong> Bundesliga (AWS Match Facts) and Premier League (Oracle Live Win Probability, 100,000 in-match simulations) turn models into broadcast graphics. No public SPL equivalent was verified — which is exactly the gap this dashboard prototypes.</p>
+        <p><strong>Source for each claim:</strong> Premier League analytics and Oracle partnership — <a href="https://www.premierleague.com" target="_blank" rel="noopener">premierleague.com</a>. La Liga Mediacoach and Beyond Stats — <a href="https://www.laliga.com" target="_blank" rel="noopener">laliga.com</a>. Bundesliga Match Facts with AWS — <a href="https://www.bundesliga.com" target="_blank" rel="noopener">bundesliga.com</a>. Serie A data partnerships — <a href="https://www.legaseriea.it" target="_blank" rel="noopener">legaseriea.it</a>. Ligue 1 data and Tactical View — <a href="https://ligue1.com" target="_blank" rel="noopener">ligue1.com</a>. SPL public data layer — <a href="https://www.spl.com.sa" target="_blank" rel="noopener">spl.com.sa</a>, with match facts cross-checked on <a href="https://fbref.com/en/comps/70/2025-2026/2025-2026-Saudi-Pro-League-Stats" target="_blank" rel="noopener">FBref</a>. Each score is this project's assessment of the public product described at those sources, Dec 2026.</p>
       </div></div></div>
       <p class="source-note"><strong>Basis:</strong> Public league products as described Dec 2026 — Oracle / Premier League, Mediacoach / La Liga, AWS Match Facts / Bundesliga, Stats Perform partnerships (Serie A, Ligue 1). SPL basis: public sources available to this project. Scores are this project's assessment.</p>
     </div>
@@ -1309,9 +1329,9 @@
       </div>
       <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">What the model says</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="detail"><div class="detail-in"><div class="detail-body">
-        <p><strong>Scoring:</strong> SPL (3.01) ranks 2nd of 6 — only the Bundesliga scores more. A Poisson model calibrated on SPL needs almost no adjustment to price a Ligue 1 match, and a big one to price Serie A.</p>
+        <p><strong>Scoring:</strong> SPL (3.01) ranks 2nd of 6 — only the Bundesliga scores more. A Poisson model calibrated on SPL needs almost no adjustment to estimate a Ligue 1 match, and a big one to estimate Serie A.</p>
         <p><strong>Home advantage:</strong> SPL's 56% home points share is identical to the Bundesliga and Ligue 1. Home advantage is not an SPL quirk — it is the global norm. The Premier League is the outlier, with the weakest home edge.</p>
-        <p><strong>Decisiveness:</strong> SPL has the lowest draw rate (22.9%). Fewer stalemates means more variance late in matches — and, for a forecaster, slightly wider title odds than a draw-heavy league like Serie A (27%).</p>
+        <p><strong>Decisiveness:</strong> SPL has the lowest draw rate (22.9%). Fewer stalemates means more variance late in matches — and, for a forecaster, slightly wider title probabilities than a draw-heavy league like Serie A (27%).</p>
         <p><strong>Concentration — where SPL really differs:</strong> in the SPL model, 4 clubs hold 100% of title probability and the 4th–5th gap was 22 points. Top-5 leagues spread title probability wider. The football shape matches Europe; the competitive concentration does not.</p>
       </div></div></div>
       <p class="source-note"><strong>Sources:</strong> SPL measured 2025/26 (FBref, read 13 Dec 2026, this dashboard). Comparators: published 2024/25 league averages, rounded. Character labels are this project's reading of those shapes.</p>
@@ -1368,9 +1388,16 @@
           <li><span class="mono">prediction_2627_simulation.csv</span>: 2026/27 forecast run, 100,000 simulations. Downloadable on page 02.</li>
           <li><span class="mono">player_valuation_model.csv</span>: measured inputs, modelled scores. Downloadable on page 03.</li>
           <li><span class="mono">xg_team_estimates.csv</span>: team-level estimates. Downloadable on page 05.</li>
-          <li><span class="mono">benchmark_6_leagues.csv</span>: scorecard (1–5 on five dimensions) + same-model comparison for 6 leagues. Downloadable on page 06.</li>
+          <li><span class="mono">benchmark_6_leagues.csv</span>: combines <span class="mono">benchmark_top5_scorecard.csv</span> (1–5 on five dimensions) and <span class="mono">benchmark_same_model_6_leagues.csv</span> (same-model comparison) for 6 leagues. Downloadable on page 06.</li>
         </ul>
       </div>
+    </div>
+    <div class="legal-block">
+      <h3>Disclaimer and data use — applies to every tab of this dashboard</h3>
+      <p>Independent personal portfolio project by Abdulrahman Abusamra. Not affiliated with, sponsored by, or endorsed by the Roshn Saudi League, the Saudi Pro League, SAFF, any club, FBref, Sports Reference, Wikipedia, Sportsmole, Stats Perform, Oracle or AWS. League and club names and any trademarks belong to their owners and are used only to identify the subject matter. Predictions, player scores and xG figures are model outputs for analysis only, are not guaranteed to be accurate, and are not betting advice and must not be used for betting. Views are the author's own.</p>
+      <p><strong>Data use:</strong> Match facts are attributed to FBref with cross-checks to Wikipedia and Sportsmole. No Opta, Stats Perform or StatsBomb data is presented. Underlying data is used for a non-commercial portfolio analysis; no permission from Sports Reference has been verified.</p>
+      <p><strong>Club crests:</strong> the small shields next to club names are original monogram marks drawn for this project to identify each club. They are not official club badges, and no affiliation or endorsement is implied by their use.</p>
+      <p><strong>Probabilities, not odds:</strong> every percentage produced by the models on this dashboard is a modelled probability for analysis. This dashboard contains no betting, no bookmaker and no betting advice.</p>
     </div>
     <p>Built by Abdulrahman Abusamra, Riyadh, December 2026, as a portfolio analysis project. Measured data is dated 13 Dec 2026 and does not update. Modelled, estimated and illustrative content is labelled on every page. Top-scorer note: Ivan Toney's 2025/26 total is 32 goals on FBref; one other source lists 31. No attendance league total is quoted because published totals disagree by roughly four times.</p>
   </div>
@@ -1443,8 +1470,8 @@ var SIM27=[
 ["Al-Qadsiah",10.3,97.0,0.0,74.8],["Al-Taawoun",0.0,4.2,0.0,56.0],["Al-Ittihad",0.0,1.6,0.1,52.4],
 ["Al-Ettifaq",0.0,0.2,1.0,45.9],["Neom",0.0,0.1,1.6,44.5],["Al-Khaleej",0.0,0.1,1.8,44.3],
 ["Al-Shabab",0.0,0.0,5.8,40.2],["Al-Fayha",0.0,0.0,6.1,40.0],["Al-Fateh",0.0,0.0,7.1,39.4],
-["Al-Hazem",0.0,0.0,15.1,36.3],["Al-Kholood",0.0,0.0,19.5,35.1],["Damac",0.0,0.0,30.5,32.7],
-["Al-Riyadh",0.0,0.0,39.9,31.3],["Al-Najma",0.0,0.0,83.5,23.9],["Al-Okhdood",0.0,0.0,88.0,22.7]];
+["Al-Hazem",0.0,0.0,15.1,36.3],["Al-Kholood",0.0,0.0,19.5,35.1],["Al-Riyadh",0.0,0.0,39.9,31.3],
+["Abha",0.0,0.0,60.5,30.8],["Al-Faisaly",0.0,0.0,68.0,29.4],["Al-Diriyah",0.0,0.0,73.5,27.9]];
 var PLAYERS=[
 ["Julián Quiñones","Al-Qadsiah","FW",29,33,7,74.2,"Highest output; 33 goals, 39.8% of Al-Qadsiah's goals"],
 ["Ivan Toney","Al-Ahli","FW",30,32,7,70.0,"Elite finisher; 32 goals, 7 assists"],
@@ -1453,7 +1480,7 @@ var PLAYERS=[
 ["Cristiano Ronaldo","Al-Nassr","FW",41,28,2,36.0,"Elite output, age-adjusted down in the model"],
 ["Marcos Leonardo","Al-Hilal","FW",23,13,3,30.5,"Young output; 13 goals at age 23"],
 ["Georginio Wijnaldum","Al-Ettifaq","MF",35,16,4,30.0,"Model estimate only — not a market price"],
-["Karim Benzema","Al-Ittihad / Al-Hilal","FW",38,17,5,29.0,"Model estimate only — not a market price"],
+["Karim Benzema","Al-Ittihad","FW",38,17,5,29.0,"Al-Ittihad forward in the 2025/26 data; club verified 13 Dec 2026"],
 ["Sergej Milinković-Savić","Al-Hilal","MF",31,8,7,24.1,"Model estimate only — not a market price"],
 ["Mourad Batna","Al-Fateh","FW",35,9,8,23.7,"Model estimate only — not a market price"],
 ["Moussa Diaby","Al-Ittihad","FW",26,4,9,21.5,"Model estimate only — not a market price"],
@@ -1467,6 +1494,9 @@ var XG=[
 ["Damac",32,55,0.94,1.62],["Al-Okhdood",27,70,0.79,2.06],["Al-Najma",32,76,0.94,2.24]];
 var ATT=[["Al-Ahli",25054],["Al-Nassr",23396],["Al-Ittihad",21376],["Al-Hilal",17976],["Al-Riyadh",891]];
 var LEAGUE_AVG=921/612, HOME_F=1.12, AWAY_F=0.89;
+/* Club crests: original monogram shields drawn for this project to identify clubs. They are not official club badges. */
+var CRESTC={"Al-Nassr":["NSR","#a87b12"],"Al-Hilal":["HIL","#14377d"],"Al-Ahli":["AHL","#0a7a42"],"Al-Qadsiah":["QAD","#b02a37"],"Al-Ittihad":["ITH","#8a6d1f"],"Al-Taawoun":["TAW","#1d6fb8"],"Al-Ettifaq":["ETT","#0e7c4a"],"Neom":["NEO","#5b4bc4"],"Al-Hazem":["HAZ","#c93a54"],"Al-Fayha":["FAY","#b35f00"],"Al-Fateh":["FAT","#0e7c86"],"Al-Khaleej":["KHA","#7a4f9e"],"Al-Shabab":["SHA","#3a3f3c"],"Al-Kholood":["KHO","#a83232"],"Al-Riyadh":["RIY","#205c40"],"Damac":["DAM","#7c2d12"],"Al-Okhdood":["OKH","#4a6741"],"Al-Najma":["NAJ","#6b1f3c"],"SPL":["SPL","#006c35"],"Abha":["ABH","#1e4fa3"],"Al-Faisaly":["FSL","#8b2635"],"Al-Diriyah":["DIR","#0f766e"]};
+function crestHTML(name){var c=CRESTC[name];if(!c)return "";return '<span class="crest" style="background:'+c[1]+'" aria-hidden="true">'+c[0]+'</span>'}
 var xgByTeam={}; XG.forEach(function(r){xgByTeam[r[0]]={xg:r[3],xga:r[4]}});
 
 /* ---------------- bar chart builder ---------------- */
@@ -1476,7 +1506,7 @@ function bars(el,rows,max,fmt,cls,palette){
   el.innerHTML=rows.map(function(r,i){
     var pct=Math.max(1.5,(r[1]/max)*100);
     var bg=palette?(' style="background:'+palette[i%palette.length]+'"'):"";
-    return '<div class="bar-row"><span class="nm">'+r[0]+'</span><div class="track"><div class="fill '+(cls||"")+'" data-w="'+pct+'"'+bg+'></div></div><span class="vl">'+fmt(r[1])+'</span></div>';
+    return '<div class="bar-row"><span class="nm">'+crestHTML(r[0])+r[0]+'</span><div class="track"><div class="fill '+(cls||"")+'" data-w="'+pct+'"'+bg+'></div></div><span class="vl">'+fmt(r[1])+'</span></div>';
   }).join("");
   requestAnimationFrame(function(){requestAnimationFrame(function(){
     el.querySelectorAll(".fill").forEach(function(f){f.style.width=f.getAttribute("data-w")+"%"});
@@ -1494,28 +1524,28 @@ function buildTables(){
   tb.innerHTML=TABLE.map(function(r,i){
     var zone=i<4?"zone-top":(i>=15?"zone-rel":"");
     var gd=r[5]-r[6];
-    return '<tr class="'+zone+'"><td data-l="#">'+(i+1)+'</td><td class="team" data-l="Team">'+r[0]+'</td><td data-l="P">'+r[1]+'</td><td data-l="W">'+r[2]+'</td><td data-l="D">'+r[3]+'</td><td data-l="L">'+r[4]+'</td><td data-l="GF">'+r[5]+'</td><td data-l="GA">'+r[6]+'</td><td data-l="GD">'+(gd>0?"+":"")+gd+'</td><td data-l="Pts"><strong>'+r[7]+'</strong></td></tr>';
+    return '<tr class="'+zone+'"><td data-l="#">'+(i+1)+'</td><td class="team" data-l="Team">'+crestHTML(r[0])+r[0]+'</td><td data-l="P">'+r[1]+'</td><td data-l="W">'+r[2]+'</td><td data-l="D">'+r[3]+'</td><td data-l="L">'+r[4]+'</td><td data-l="GF">'+r[5]+'</td><td data-l="GA">'+r[6]+'</td><td data-l="GD">'+(gd>0?"+":"")+gd+'</td><td data-l="Pts"><strong>'+r[7]+'</strong></td></tr>';
   }).join("");
   var sb=$("simTable").querySelector("tbody");
   sb.innerHTML=SIM.map(function(r){
-    return '<tr><td class="team" data-l="Team">'+r[0]+'</td><td data-l="Title %">'+r[1].toFixed(1)+'</td><td data-l="Top 4 %">'+r[2].toFixed(1)+'</td><td data-l="Relegated %">'+r[3].toFixed(1)+'</td><td data-l="Mean pts">'+r[4].toFixed(1)+'</td><td data-l="Actual pts" class="col-actual">'+r[5]+'</td></tr>';
+    return '<tr><td class="team" data-l="Team">'+crestHTML(r[0])+r[0]+'</td><td data-l="Title %">'+r[1].toFixed(1)+'</td><td data-l="Top 4 %">'+r[2].toFixed(1)+'</td><td data-l="Relegated %">'+r[3].toFixed(1)+'</td><td data-l="Mean pts">'+r[4].toFixed(1)+'</td><td data-l="Actual pts" class="col-actual">'+r[5]+'</td></tr>';
   }).join("");
   var s27=$("simTable27").querySelector("tbody");
   s27.innerHTML=SIM27.map(function(r,i){
     var zone=i<4?"zone-top":(i>=15?"zone-rel":"");
-    return '<tr class="'+zone+'"><td class="team" data-l="Team">'+r[0]+'</td><td data-l="Title %">'+r[1].toFixed(1)+'</td><td data-l="Top 4 %">'+r[2].toFixed(1)+'</td><td data-l="Relegated %">'+r[3].toFixed(1)+'</td><td data-l="Mean pts">'+r[4].toFixed(1)+'</td></tr>';
+    return '<tr class="'+zone+'"><td class="team" data-l="Team">'+crestHTML(r[0])+r[0]+'</td><td data-l="Title %">'+r[1].toFixed(1)+'</td><td data-l="Top 4 %">'+r[2].toFixed(1)+'</td><td data-l="Relegated %">'+r[3].toFixed(1)+'</td><td data-l="Mean pts">'+r[4].toFixed(1)+'</td></tr>';
   }).join("");
   var pb=$("playerTable").querySelector("tbody");
   pb.innerHTML=PLAYERS.map(function(p,i){
     var raw=2*p[4]+1.5*p[5],af=ageFactor(p[3]);
-    var main='<tr class="clickable" data-search="'+(p[0]+" "+p[1]).toLowerCase()+'" data-player="'+i+'" tabindex="0" aria-expanded="false" title="Press for detail"><td class="team" data-l="Player">'+p[0]+'</td><td class="plain" data-l="Club">'+p[1]+'</td><td data-l="Pos">'+p[2]+'</td><td data-l="Age">'+p[3]+'</td><td data-l="Goals">'+p[4]+'</td><td data-l="Assists">'+p[5]+'</td><td data-l="G+A">'+(p[4]+p[5])+'</td><td data-l="Score"><strong>'+p[6].toFixed(1)+'</strong></td><td class="plain" data-l="Reading">'+p[7]+'</td></tr>';
+    var main='<tr class="clickable" data-search="'+(p[0]+" "+p[1]).toLowerCase()+'" data-player="'+i+'" tabindex="0" aria-expanded="false" title="Press for detail"><td class="team" data-l="Player">'+p[0]+'</td><td class="plain" data-l="Club">'+crestHTML(p[1])+p[1]+'</td><td data-l="Pos">'+p[2]+'</td><td data-l="Age">'+p[3]+'</td><td data-l="Goals">'+p[4]+'</td><td data-l="Assists">'+p[5]+'</td><td data-l="G+A">'+(p[4]+p[5])+'</td><td data-l="Score"><strong>'+p[6].toFixed(1)+'</strong></td><td class="plain" data-l="Reading">'+p[7]+'</td></tr>';
     var det='<tr class="detail-row" data-detail="'+i+'" hidden><td colspan="9"><strong>How the score is built:</strong> (2 × '+p[4]+' goals + 1.5 × '+p[5]+' assists) = '+raw.toFixed(1)+' raw, × age factor '+af.toFixed(2)+' at age '+p[3]+' = <strong>'+p[6].toFixed(1)+'</strong>. Goal contributions: '+(p[4]+p[5])+'. Reading: '+p[7]+'.</td></tr>';
     return main+det;
   }).join("");
   var xb=$("xgTable").querySelector("tbody");
   xb.innerHTML=XG.map(function(r){
     var d=(r[3]-r[4]).toFixed(2);
-    return '<tr><td class="team" data-l="Team">'+r[0]+'</td><td data-l="GF">'+r[1]+'</td><td data-l="GA">'+r[2]+'</td><td data-l="Est. xG">'+r[3].toFixed(2)+'</td><td data-l="Est. xGA">'+r[4].toFixed(2)+'</td><td data-l="xG diff">'+(d>0?"+":"")+d+'</td></tr>';
+    return '<tr><td class="team" data-l="Team">'+crestHTML(r[0])+r[0]+'</td><td data-l="GF">'+r[1]+'</td><td data-l="GA">'+r[2]+'</td><td data-l="Est. xG">'+r[3].toFixed(2)+'</td><td data-l="Est. xGA">'+r[4].toFixed(2)+'</td><td data-l="xG diff">'+(d>0?"+":"")+d+'</td></tr>';
   }).join("");
   /* player row press-to-expand */
   pb.querySelectorAll("tr.clickable").forEach(function(tr){
@@ -1648,7 +1678,7 @@ function updateMatchup(){
 
 /* ---------------- 26/27 live runner: the same model, 100,000 seasons, on-device ---------------- */
 var FIX27=null;
-var live27={running:false,done:0,titles:new Array(18).fill(0),timer:0};
+var live27={running:false,done:0,titles:new Array(18).fill(0),relegs:new Array(18).fill(0),timer:0};
 function makeLut27(l){
   var probs=[],s=0,k,f,i;
   for(k=0;k<=14;k++){f=1;for(i=2;i<=k;i++)f*=i;var pr=Math.exp(-l)*Math.pow(l,k)/f;probs.push(pr);s+=pr;}
@@ -1659,10 +1689,13 @@ function makeLut27(l){
   }
   return arr;
 }
+var NAMES27=XG.map(function(r){return r[0]});
+NAMES27[15]="Abha";NAMES27[16]="Al-Faisaly";NAMES27[17]="Al-Diriyah";
 function buildEngine27(){
   if(FIX27)return;
   var SCALE=(394/133)/(921/306),LA27=(394/133)/2;
-  var rates=XG.map(function(r){return{xg:r[3]*SCALE,xga:r[4]*SCALE}});
+  /* Field: 15 returning clubs with measured rates; the 3 promoted clubs (indices 15-17: Abha, Al-Faisaly, Al-Diriyah) run at league-average replacement level. Damac, Al-Okhdood and Al-Najma were relegated in 2025/26 and are excluded. */
+  var rates=XG.map(function(r,i){return i>=15?{xg:(921/612)*SCALE,xga:(921/612)*SCALE}:{xg:r[3]*SCALE,xga:r[4]*SCALE}});
   FIX27=[];
   for(var i=0;i<18;i++)for(var j=0;j<18;j++){
     if(i===j)continue;
@@ -1672,11 +1705,19 @@ function buildEngine27(){
   }
 }
 function buildLiveBars27(){
-  var el=$("liveBars27"); if(!el||el.children.length)return;
+  var el=$("liveBars27"); if(!el)return;
   var SERIES=[cssVar("--s1"),cssVar("--s2"),cssVar("--s3"),cssVar("--s4")];
-  el.innerHTML=XG.slice(0,4).map(function(r,i){
-    return '<div class="bar-row"><span class="nm">'+r[0]+'</span><div class="track"><div class="fill" id="liveFill'+i+'" style="width:0%;background:'+SERIES[i]+'"></div></div><span class="vl" id="liveVal'+i+'">–</span></div>';
-  }).join("");
+  if(!el.children.length){
+    el.innerHTML=XG.slice(0,4).map(function(r,i){
+      return '<div class="bar-row"><span class="nm">'+r[0]+'</span><div class="track"><div class="fill" id="liveFill'+i+'" style="width:0%;background:'+SERIES[i]+'"></div></div><span class="vl" id="liveVal'+i+'">–</span></div>';
+    }).join("");
+  }
+  var rel=$("liveRelBars27");
+  if(rel&&!rel.children.length){
+    rel.innerHTML=[15,16,17].map(function(idx,k){
+      return '<div class="bar-row"><span class="nm">'+crestHTML(NAMES27[idx])+NAMES27[idx]+'</span><div class="track"><div class="fill red" id="liveRelFill'+k+'" style="width:0%"></div></div><span class="vl" id="liveRelVal'+k+'">–</span></div>';
+    }).join("");
+  }
 }
 function updateLive27(complete){
   var n=live27.done;
@@ -1686,12 +1727,18 @@ function updateLive27(complete){
     f.style.width=Math.max(1.5,pct)+"%";
     v.textContent=n?pct.toFixed(1)+"%":"–";
   }
+  for(var j=0;j<3;j++){
+    var rf=$("liveRelFill"+j),rv=$("liveRelVal"+j); if(!rf)continue;
+    var rpct=n?live27.relegs[15+j]/n*100:0;
+    rf.style.width=Math.max(1.5,rpct)+"%";
+    rv.textContent=n?rpct.toFixed(1)+"%":"–";
+  }
   $("runProg").style.width=(n/1000)+"%";
   var lead=0; for(var k=1;k<18;k++)if(live27.titles[k]>live27.titles[lead])lead=k;
   if(complete){
-    $("runStatus").innerHTML="<strong>Complete: 100,000 seasons simulated on this device.</strong> "+XG[lead][0]+" take the title in "+(live27.titles[lead]/1000).toFixed(1)+"% of them — compare the stored run above.";
+    $("runStatus").innerHTML="<strong>Complete: 100,000 seasons simulated on this device.</strong> "+NAMES27[lead]+" take the title in "+(live27.titles[lead]/1000).toFixed(1)+"% of them — compare the stored run above.";
   }else if(n>0){
-    $("runStatus").innerHTML="Simulated <strong>"+n.toLocaleString("en-US")+" of 100,000</strong> seasons on this device so far. Live leader: "+XG[lead][0]+", "+(live27.titles[lead]/n*100).toFixed(1)+"% of titles.";
+    $("runStatus").innerHTML="Simulated <strong>"+n.toLocaleString("en-US")+" of 100,000</strong> seasons on this device so far. Live leader: "+NAMES27[lead]+", "+(live27.titles[lead]/n*100).toFixed(1)+"% of titles.";
   }
 }
 function runBatch27(){
@@ -1710,7 +1757,17 @@ function runBatch27(){
     for(var k=1;k<18;k++){
       if(pts[k]>pts[best]||(pts[k]===pts[best]&&(gd[k]>gd[best]||(gd[k]===gd[best]&&gf[k]>gf[best]))))best=k;
     }
-    live27.titles[best]++;live27.done++;
+    live27.titles[best]++;
+    var picked={};
+    for(var b=0;b<3;b++){
+      var worst=-1;
+      for(var m=0;m<18;m++){
+        if(picked[m])continue;
+        if(worst<0||pts[m]<pts[worst]||(pts[m]===pts[worst]&&(gd[m]<gd[worst]||(gd[m]===gd[worst]&&gf[m]<gf[worst]))))worst=m;
+      }
+      picked[worst]=1;live27.relegs[worst]++;
+    }
+    live27.done++;
   }
   updateLive27(false);
   if(live27.done>=100000){finishRun27(true);return;}
@@ -1724,12 +1781,12 @@ function finishRun27(complete){
     updateLive27(true);toast("100,000 simulations complete");
     var b=$("runSim27").getBoundingClientRect();confetti(b.left+b.width/2,b.top);
   }else{
-    $("runStatus").innerHTML="Stopped at <strong>"+live27.done.toLocaleString("en-US")+" of 100,000</strong> seasons. Partial odds are shown; press resume to finish the run.";
+    $("runStatus").innerHTML="Stopped at <strong>"+live27.done.toLocaleString("en-US")+" of 100,000</strong> seasons. Partial probabilities are shown; press resume to finish the run.";
   }
 }
 $("runSim27").addEventListener("click",function(){
   buildEngine27();buildLiveBars27();
-  if(live27.done>=100000){live27.done=0;live27.titles=new Array(18).fill(0);}
+  if(live27.done>=100000){live27.done=0;live27.titles=new Array(18).fill(0);live27.relegs=new Array(18).fill(0);}
   live27.running=true;
   $("runSim27").hidden=true;$("stopSim27").hidden=false;
   runBatch27();
@@ -1919,7 +1976,7 @@ var SHEETS={
     rows:[["Champions","Al-Nassr · 86 pts"],["Runners-up","Al-Hilal · 84 pts"],["Relegated","Damac · Al-Okhdood · Al-Najma"],["Biggest gap","4th to 5th · 22 pts"]]},
   sims:{tag:'<span class="tag tag-modelled">Modelled</span>',title:"110,000 simulated seasons",
     body:"<p>Two Monte Carlo runs drive this dashboard. The 2025/26 engine simulated that season <strong>10,000 times</strong>. The 2026/27 forecast, on its own tab, simulated the current season <strong>100,000 times</strong>. Each simulation plays out all 306 fixtures with goals drawn from a Poisson model built on measured attack and defence rates; counting the outcomes gives each club's title, top-four and relegation probability. <strong>These are calibration checks on the rates behind them, not forecasts tested on new data.</strong></p>",
-    rows:[["2025/26 title favourite","Al-Nassr · 46.7%"],["2026/27 title favourite","Al-Nassr · 44.9%"],["Title winners found","4 clubs only, both runs"],["Most likely relegated 26/27","Al-Okhdood · 88.0%"]]}
+    rows:[["2025/26 title favourite","Al-Nassr · 46.7%"],["2026/27 title favourite","Al-Nassr · 44.9%"],["Title winners found","4 clubs only, both runs"],["Abha (promoted, champions)","Relegated · 60.5%"],["Al-Faisaly (promoted, runners-up)","Relegated · 68.0%"],["Al-Diriyah (promoted, play-off)","Relegated · 73.5%"]]}
 };
 var sheet=$("sheet"),backdrop=$("sheetBackdrop"),lastFocus=null;
 function openSheet(key){
@@ -2005,7 +2062,14 @@ if(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches&&!r
 }
 
 /* ---------------- init ---------------- */
-buildTables(); fillSelects(); countUps(); observeReveals(); updateMatchup();
+buildTables();
+/* crests on static team cells (e.g. the sentiment worked-example table) */
+document.querySelectorAll("td.team").forEach(function(td){
+  if(td.querySelector(".crest"))return;
+  var name=td.textContent.trim();
+  if(CRESTC[name])td.innerHTML=crestHTML(name)+name;
+});
+fillSelects(); countUps(); observeReveals(); updateMatchup();
 var start=(location.hash||"").replace("#","");
 showPage(PAGES.indexOf(start)>=0?start:"overview",false);
 })();
