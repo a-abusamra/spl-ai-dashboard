@@ -600,6 +600,21 @@
   }
   .toast.show{transform:translate(-50%,0) scale(1);opacity:1}
 
+  /* ---------- benchmark tab ---------- */
+  .score-dots{letter-spacing:2px;font-size:.95rem;white-space:nowrap}
+  .score-dots .on{color:var(--accent)}
+  .score-dots .off{color:var(--line-strong)}
+  .league-flag{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+  .league-dot{width:11px;height:11px;border-radius:50%;flex:none;display:inline-block}
+  .bench-total{font-weight:800;font-size:1.05rem}
+  .bench-verdict{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:980px}
+  .verdict-lead{background:var(--accent-soft);color:var(--accent)}
+  .verdict-mid{background:var(--navy-soft);color:var(--navy)}
+  .verdict-gap{background:var(--red-bg);color:var(--red)}
+  .op-model{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin:12px 0 4px}
+  .steal-num{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+  @media(max-width:640px){.score-dots{letter-spacing:1px;font-size:.85rem}}
+
   footer{margin-top:44px;background:var(--band)}
   footer .wrap{padding-top:30px;padding-bottom:36px}
   footer h3{margin:0 0 8px;font-size:.98rem}
@@ -623,7 +638,7 @@
     <div class="kicker">Roshn Saudi League · 2025/26 in full · 2026/27 forecast</div>
     <div class="byline">By Abdulrahman Abusamra · Data read 13 Dec 2026</div>
     <h1><span class="line"><span class="line-in">SPL <span class="shimmer-text">AI Analytics</span></span></span><span class="line"><span class="line-in">Dashboard</span></span></h1>
-    <p class="lede">Four AI-driven analyses of one completed season, plus a forecast of the season being played now: a <strong>prediction engine</strong>, a <strong>100,000-simulation forecast for 2026/27</strong>, a <strong>player valuation model</strong>, a <strong>fan sentiment framework</strong>, and an <strong>expected-goals lab</strong>. Every number is labelled: measured, modelled, estimated, or illustrative. Press any stat for the detail behind it.</p>
+    <p class="lede">Four AI-driven analyses of one completed season, plus a forecast of the season being played now and a <strong>benchmark against Europe's top 5 leagues</strong>: a <strong>prediction engine</strong>, a <strong>100,000-simulation forecast for 2026/27</strong>, a <strong>player valuation model</strong>, a <strong>fan sentiment framework</strong>, an <strong>expected-goals lab</strong>, and a <strong>6-league benchmark</strong>. Every number is labelled: measured, modelled, estimated, or illustrative. Press any stat for the detail behind it.</p>
     <div class="kpis" aria-label="Season totals — press a stat for detail">
       <button class="kpi" type="button" data-sheet="matches"><span class="num num-pop" data-count="306">0</span><span class="lab">Matches played</span><span class="tap">Press for detail</span></button>
       <button class="kpi" type="button" data-sheet="goals"><span class="num num-pop" data-count="921" style="animation-delay:.07s">0</span><span class="lab">Goals · 3.01 per match</span><span class="tap">Press for detail</span></button>
@@ -642,6 +657,7 @@
       <button class="tab-btn" role="tab" id="btn-players" aria-selected="false" aria-controls="page-players" data-page="players"><span class="tn">03</span>Players</button>
       <button class="tab-btn" role="tab" id="btn-sentiment" aria-selected="false" aria-controls="page-sentiment" data-page="sentiment"><span class="tn">04</span>Sentiment</button>
       <button class="tab-btn" role="tab" id="btn-xg" aria-selected="false" aria-controls="page-xg" data-page="xg"><span class="tn">05</span>xG Lab</button>
+      <button class="tab-btn" role="tab" id="btn-benchmark" aria-selected="false" aria-controls="page-benchmark" data-page="benchmark"><span class="tn">06</span>Benchmark</button>
     </div>
   </div>
 </nav>
@@ -1205,6 +1221,132 @@
       <p class="source-note"><strong>Next step for this lab:</strong> source a verified shot-level dataset, rebuild xG shot by shot, and re-run this page. Until then, every figure here stays labelled an estimate.</p>
     </div>
   </section>
+
+  <!-- ============ BENCHMARK ============ -->
+  <section class="page" id="page-benchmark" role="tabpanel" aria-labelledby="btn-benchmark">
+    <div class="page-head">
+      <h2>Benchmark: SPL vs Europe's Top 5</h2>
+      <p>How the Roshn Saudi League runs analytics — compared with the Premier League, La Liga, Bundesliga, Serie A and Ligue 1. Two views in one place: a scorecard of how each league operates, and the same Poisson lens applied to all six leagues.</p>
+    </div>
+
+    <div class="finding rv">
+      <span class="flab">Headline finding · Assessed + Modelled</span>
+      <blockquote>On the pitch, SPL already looks like a top-5 league: 3.01 goals per match and a 44% home-win rate sit right with the Bundesliga and Ligue 1. Off the pitch, the gap is infrastructure — every top-5 league centralises tracking, equalises club access and sells analytics to fans. SPL, publicly, does none of the three yet.</blockquote>
+      <div class="finding-actions">
+        <button class="like-btn" type="button" data-like aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="heart-fill" d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.3C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>
+          <span class="swap">Key finding</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="method rv">
+      <h3>How to read this tab <span class="tag tag-estimated">Assessed</span> <span class="tag tag-modelled">Modelled</span></h3>
+      <p><strong>Part 1 — Benchmark Scorecard</strong> scores each league 1–5 on five dimensions, from its public analytics product: what fans see, what clubs receive, and who owns the system. Scores are an assessment of public evidence in Dec 2026, not an audit of private club systems — top SPL and Premier League clubs run far more in private than the league publishes.</p>
+      <p><strong>Part 2 — Same Model, 6 Leagues</strong> puts all six leagues through one lens: goals, home advantage, draws and concentration. SPL figures are measured 2025/26 from this dashboard. Comparator figures are the last completed common season (2024/25) published league averages, rounded — used to compare shape, not to rank by a decimal.</p>
+    </div>
+
+    <!-- PART 1: SCORECARD -->
+    <div class="panel rv">
+      <div class="panel-head"><h3>1 · Benchmark Scorecard</h3><span class="tag tag-estimated">Assessed · 1–5</span></div>
+      <p class="sub">Five dimensions. 5 = best-in-class public system. 1 = no public equivalent found. Total out of 25.</p>
+      <div class="table-scroll">
+        <table class="stack" id="benchScoreTable">
+          <thead><tr><th>League</th><th>Data capture</th><th>Club access</th><th>Fan product</th><th>AI / Live</th><th>Commercial</th><th>Total</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#3d195b"></span>Premier League</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Total"><span class="bench-total">23</span></td><td data-l="Verdict"><span class="bench-verdict verdict-lead">Leader</span></td></tr>
+            <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#ee8707"></span>Bundesliga</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Total"><span class="bench-total">23</span></td><td data-l="Verdict"><span class="bench-verdict verdict-lead">Leader</span></td></tr>
+            <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#c60b1e"></span>La Liga</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Total"><span class="bench-total">22</span></td><td data-l="Verdict"><span class="bench-verdict verdict-lead">Most equal</span></td></tr>
+            <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#024494"></span>Serie A</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Total"><span class="bench-total">17</span></td><td data-l="Verdict"><span class="bench-verdict verdict-mid">Established</span></td></tr>
+            <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#091c3e"></span>Ligue 1</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Total"><span class="bench-total">17</span></td><td data-l="Verdict"><span class="bench-verdict verdict-mid">Established</span></td></tr>
+            <tr class="zone-top"><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#006c35"></span>SPL — Roshn Saudi League</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●</span><span class="off">●●●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●</span><span class="off">●●●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●</span><span class="off">●●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●</span><span class="off">●●●●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●</span><span class="off">●●●</span></span></td><td data-l="Total"><span class="bench-total">9</span></td><td data-l="Verdict"><span class="bench-verdict verdict-gap">Gap to close</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">Evidence behind the scores</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="detail"><div class="detail-in"><div class="detail-body">
+        <p><strong>Data capture:</strong> Top-5 leagues publish ~3.5m data points per match from optical tracking at 25 fps. SPL public data is event + table level (FBref, Sportsmole) — no public tracking feed was verified.</p>
+        <p><strong>Club access:</strong> La Liga scores 5 because Mediacoach gives all 42 clubs in the top two divisions the same tool. Premier League scores 3: central Tracab tracking is shared, but the best models stay private to rich clubs.</p>
+        <p><strong>Fan product &amp; AI:</strong> Bundesliga (AWS Match Facts) and Premier League (Oracle Live Win Probability, 100,000 in-match simulations) turn models into broadcast graphics. No public SPL equivalent was verified — which is exactly the gap this dashboard prototypes.</p>
+      </div></div></div>
+      <p class="source-note"><strong>Basis:</strong> Public league products as described Dec 2026 — Oracle / Premier League, Mediacoach / La Liga, AWS Match Facts / Bundesliga, Stats Perform partnerships (Serie A, Ligue 1). SPL basis: public sources available to this project. Scores are this project's assessment.</p>
+    </div>
+
+    <div class="panel rv">
+      <div class="panel-head"><h3>Total score — the gap in one chart</h3><span class="tag tag-estimated">Assessed</span></div>
+      <p class="sub">Out of 25. The top five cluster between 17 and 23. SPL sits at 9 — not because the football is behind, but because the league layer is.</p>
+      <div class="bars" id="benchScoreBars"></div>
+    </div>
+
+    <h3 style="font-size:1.35rem;letter-spacing:-.02em;margin:28px 0 6px">How each league actually runs it</h3>
+    <p style="color:var(--ink-2);margin:0 0 16px;max-width:44rem">Same question for all six: who collects it, who owns it, who gets it, and what is it for? Press any card for detail.</p>
+
+    <div class="grid grid-2 rv" style="margin-bottom:16px">
+      <div class="card"><span class="tag tag-measured">Provider model</span><h3 style="margin-top:10px">Premier League — Buy best, let clubs compete</h3><p>Opta / Stats Perform collects event data (3 staff per match). Oracle Cloud powers fan-facing AI. Tracab tracking is supplied centrally.</p><div class="op-model">Flagship</div><p><strong>Live Win Probability</strong> — 100,000 in-match simulations, Momentum Tracker, Average Formation.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Lesson for SPL:</strong> the league buys world-class collection once, then lets clubs differentiate on models. Inequality is accepted — the richest clubs build the deepest analytics teams in world football on top of the same feed.</p></div></div></div></div>
+      <div class="card"><span class="tag tag-modelled">In-house model</span><h3 style="margin-top:10px">La Liga — Build it, give it to everyone</h3><p><strong>Mediacoach</strong>, built in-house — the only top-5 league with its own platform. 16 optical cameras, ~3.5m data points per match.</p><div class="op-model">Flagship</div><p><strong>Equal access for all 42 clubs</strong> across two divisions, plus Beyond Stats (24 advanced metrics) and a Databricks Sandbox for raw data.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Lesson for SPL:</strong> the most transferable model. One central build lifts the whole league — small clubs get elite tools they could never buy alone. This is the democratisation play.</p></div></div></div></div>
+      <div class="card"><span class="tag tag-modelled">Broadcast model</span><h3 style="margin-top:10px">Bundesliga — Analytics as entertainment</h3><p>DFL + AWS. ~3.6m data points per match, turned first into broadcast product, second into coaching insight.</p><div class="op-model">Flagship</div><p><strong>Match Facts:</strong> xGoals (trained on 40,000 shots), Most Pressed Player, Speed Alert, Average Positions — live on screen.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Lesson for SPL:</strong> fan-first analytics is a commercial asset, not a cost. It gives broadcasters a reason to pay more and fans a reason to stay for the full 90 minutes.</p></div></div></div></div>
+      <div class="card"><span class="tag tag-estimated">Partner model</span><h3 style="margin-top:10px">Serie A — Federation of specialists</h3><p>Stats Perform / Opta as official partner, Hawk-Eye tracking, StatsBomb and Wyscout (founded in Genoa) in the club ecosystem.</p><div class="op-model">Flagship</div><p><strong>Football Virtual Coach</strong> with Politecnico di Milano — AI live tactical feedback — plus the first semi-automated offside system.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Lesson for SPL:</strong> a university partnership gives credibility and R&amp;D depth without building everything in-house — a route that fits a league still building its data team.</p></div></div></div></div>
+      <div class="card"><span class="tag tag-estimated">Partner model</span><h3 style="margin-top:10px">Ligue 1 — Put it in the dugout</h3><p>Stats Perform is official data + tracking partner. Pixellot AI cameras cover every stadium automatically.</p><div class="op-model">Flagship</div><p><strong>Tactical View</strong> — live tactical camera and data for every club analyst, usable live on the bench during matches.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Lesson for SPL:</strong> the value moment is live, not Monday morning. If analysts cannot use it in the dugout, the best dataset still arrives too late to change a match.</p></div></div></div></div>
+      <div class="card" style="box-shadow:0 0 0 2px var(--accent),var(--shadow-card)"><span class="tag tag-modelled">This project</span><h3 style="margin-top:10px">SPL — Event level in public, open field ahead</h3><p>Public layer: tables, scorers and event data via FBref / Sportsmole. No verified public tracking feed, central club platform, or fan analytics product.</p><div class="op-model">Flagship today</div><p><strong>This dashboard is the prototype:</strong> Poisson prediction, 100,000 simulations, valuation and xG estimates — built by one analyst from public data.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>The opening:</strong> SPL does not need to copy five different systems. It needs one decision — centralise tracking, give every club the same platform (La Liga), and publish a fan product from day one (Bundesliga).</p></div></div></div></div>
+    </div>
+
+    <!-- PART 2: SAME MODEL -->
+    <div class="panel rv">
+      <div class="panel-head"><h3>2 · Same Model, 6 Leagues</h3><span class="tag tag-modelled">Modelled comparison</span></div>
+      <p class="sub">One lens, six leagues. If you ran this dashboard's Poisson thinking over each league's shape, where would SPL sit? Answer: in the middle of the top five on almost every football measure.</p>
+      <div class="table-scroll">
+        <table class="stack" id="benchModelTable">
+          <thead><tr><th>League</th><th>Teams</th><th>Goals / match</th><th>Home win %</th><th>Draw %</th><th>Away win %</th><th>Home pts share</th><th>Character</th></tr></thead>
+          <tbody>
+            <tr><td class="team" data-l="League">Bundesliga</td><td data-l="Teams">18</td><td data-l="Goals">3.14</td><td data-l="Home win">43%</td><td data-l="Draw">24%</td><td data-l="Away win">33%</td><td data-l="Home share">56%</td><td class="plain" data-l="Character">Highest scoring, most open</td></tr>
+            <tr class="zone-top"><td class="team" data-l="League">SPL</td><td data-l="Teams">18</td><td data-l="Goals"><strong>3.01</strong></td><td data-l="Home win"><strong>44.1%</strong></td><td data-l="Draw"><strong>22.9%</strong></td><td data-l="Away win"><strong>33.0%</strong></td><td data-l="Home share"><strong>56%</strong></td><td class="plain" data-l="Character">Top-5 scoring, decisive results</td></tr>
+            <tr><td class="team" data-l="League">Ligue 1</td><td data-l="Teams">18</td><td data-l="Goals">2.99</td><td data-l="Home win">44%</td><td data-l="Draw">23%</td><td data-l="Away win">33%</td><td data-l="Home share">56%</td><td class="plain" data-l="Character">Closest twin to SPL</td></tr>
+            <tr><td class="team" data-l="League">Premier League</td><td data-l="Teams">20</td><td data-l="Goals">2.93</td><td data-l="Home win">41%</td><td data-l="Draw">24%</td><td data-l="Away win">35%</td><td data-l="Home share">54%</td><td class="plain" data-l="Character">Weakest home edge, most away wins</td></tr>
+            <tr><td class="team" data-l="League">La Liga</td><td data-l="Teams">20</td><td data-l="Goals">2.62</td><td data-l="Home win">44%</td><td data-l="Draw">26%</td><td data-l="Away win">30%</td><td data-l="Home share">57%</td><td class="plain" data-l="Character">Tightest, most home-dependent</td></tr>
+            <tr><td class="team" data-l="League">Serie A</td><td data-l="Teams">20</td><td data-l="Goals">2.57</td><td data-l="Home win">40%</td><td data-l="Draw">27%</td><td data-l="Away win">33%</td><td data-l="Home share">53%</td><td class="plain" data-l="Character">Lowest scoring, most draws</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">What the model says</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="detail"><div class="detail-in"><div class="detail-body">
+        <p><strong>Scoring:</strong> SPL (3.01) ranks 2nd of 6 — only the Bundesliga scores more. A Poisson model calibrated on SPL needs almost no adjustment to price a Ligue 1 match, and a big one to price Serie A.</p>
+        <p><strong>Home advantage:</strong> SPL's 56% home points share is identical to the Bundesliga and Ligue 1. Home advantage is not an SPL quirk — it is the global norm. The Premier League is the outlier, with the weakest home edge.</p>
+        <p><strong>Decisiveness:</strong> SPL has the lowest draw rate (22.9%). Fewer stalemates means more variance late in matches — and, for a forecaster, slightly wider title odds than a draw-heavy league like Serie A (27%).</p>
+        <p><strong>Concentration — where SPL really differs:</strong> in the SPL model, 4 clubs hold 100% of title probability and the 4th–5th gap was 22 points. Top-5 leagues spread title probability wider. The football shape matches Europe; the competitive concentration does not.</p>
+      </div></div></div>
+      <p class="source-note"><strong>Sources:</strong> SPL measured 2025/26 (FBref, read 13 Dec 2026, this dashboard). Comparators: published 2024/25 league averages, rounded. Character labels are this project's reading of those shapes.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="panel rv">
+        <div class="panel-head"><h3>Goals per match — SPL is 2nd of 6</h3><span class="tag tag-modelled">Comparison</span></div>
+        <p class="sub">Higher is more open. SPL out-scores the Premier League, La Liga and Serie A.</p>
+        <div class="bars" id="benchGoalsBars"></div>
+      </div>
+      <div class="panel rv">
+        <div class="panel-head"><h3>Home win % — the global norm</h3><span class="tag tag-modelled">Comparison</span></div>
+        <p class="sub">SPL's home edge is not unusual. Four of six leagues sit at 43–44%.</p>
+        <div id="benchHomeChart" class="scatter-wrap"></div>
+      </div>
+    </div>
+
+    <div class="panel rv">
+      <h3>What SPL should steal — one idea per league</h3>
+      <p class="sub">The scorecard turned into actions. Ordered by leverage, not cost.</p>
+      <ul class="actions-list">
+        <li><span class="an">B1</span><div><strong>From La Liga: one platform, every club</strong><p>Build or buy a single Mediacoach-style platform and give all 18 SPL clubs identical access. It lifts the floor of the whole league at once — and it is the fastest way to close the access score from 2 to 5.</p></div></li>
+        <li><span class="an">B2</span><div><strong>From the Bundesliga: sell analytics to fans</strong><p>Launch a Match Facts-style broadcast layer: live win probability (this dashboard already runs 100,000 simulations), xG and pressing data on screen. It turns analytics from a cost into broadcast value.</p></div></li>
+        <li><span class="an">B3</span><div><strong>From the Premier League: centralise tracking once</strong><p>One league-wide tracking contract (25 fps, every stadium) that every club and broadcaster builds on. Without this layer, B1 and B2 have nothing to run on.</p></div></li>
+      </ul>
+      <div class="action-row" style="margin:16px 0 0">
+        <button class="btn btn-ghost btn-sm" type="button" data-dl="bench">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+          <span>Download benchmark (CSV)</span>
+        </button>
+      </div>
+      <p class="source-note"><strong>File:</strong> <span class="mono">benchmark_top5_scorecard.csv</span> + <span class="mono">benchmark_same_model_6_leagues.csv</span> combined in the download. Assessment and comparison: this project, Dec 2026. Personal analysis project — views are the author's own.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -1226,6 +1368,7 @@
           <li><span class="mono">prediction_2627_simulation.csv</span>: 2026/27 forecast run, 100,000 simulations. Downloadable on page 02.</li>
           <li><span class="mono">player_valuation_model.csv</span>: measured inputs, modelled scores. Downloadable on page 03.</li>
           <li><span class="mono">xg_team_estimates.csv</span>: team-level estimates. Downloadable on page 05.</li>
+          <li><span class="mono">benchmark_6_leagues.csv</span>: scorecard (1–5 on five dimensions) + same-model comparison for 6 leagues. Downloadable on page 06.</li>
         </ul>
       </div>
     </div>
@@ -1451,6 +1594,24 @@ function xgScatter(showLabels){
   s+='</svg>'; el.innerHTML=s;
 }
 
+function benchHomeChart(){
+  var el=$("benchHomeChart"); if(!el)return;
+  var ink=cssVar("--ink"),mut=cssVar("--muted"),grid=cssVar("--chart-grid"),acc=cssVar("--accent"),navy=cssVar("--s2");
+  var cats=[["SPL",44.1],["La Liga",44],["Ligue 1",44],["Bundesliga",43],["Premier League",41],["Serie A",40]];
+  var W=520,H=250,base=205,top=28,max=50,bw=52,groupW=78,startX=46;
+  var s=svgOpen(W,H,"Bar chart of home win percentage by league");
+  for(var v=0;v<=50;v+=25){var y=base-(v/max)*(base-top);
+    s+='<line x1="40" y1="'+y+'" x2="'+(W-8)+'" y2="'+y+'" stroke="'+grid+'"/><text x="34" y="'+(y+3)+'" font-size="10" fill="'+mut+'" text-anchor="end">'+v+'%</text>';}
+  cats.forEach(function(c,i){
+    var gx=startX+i*groupW;
+    var h=(c[1]/max)*(base-top);
+    var fillCol=i===0?acc:navy;
+    s+='<rect x="'+gx+'" y="'+(base-h)+'" width="'+bw+'" height="'+h+'" rx="5" fill="'+fillCol+'"/>';
+    s+='<text x="'+(gx+bw/2)+'" y="'+(base-h-6)+'" font-size="10.5" font-weight="700" fill="'+ink+'" text-anchor="middle">'+c[1]+'%</text>';
+    s+='<text x="'+(gx+bw/2)+'" y="'+(base+18)+'" font-size="10" fill="'+ink+'" text-anchor="middle">'+c[0]+'</text>';
+  });
+  s+='</svg>'; el.innerHTML=s;
+}
 /* ---------------- matchup engine (Poisson, in-browser) ---------------- */
 function pois(l,k){var f=1;for(var i=2;i<=k;i++)f*=i;return Math.exp(-l)*Math.pow(l,k)/f}
 function priceMatch(home,away){
@@ -1579,7 +1740,7 @@ $("stopSim27").addEventListener("click",function(){finishRun27(false)});
 var rendered={};
 function renderPage(page){
   if(rendered[page])return; rendered[page]=true;
-  var slots={overview:["topPointsBars"],prediction:["titleBars","calibChart"],forecast:["titleBars27"],players:["playerBars","playerScatter"],sentiment:["attBars"],xg:["xgScatter","xgForBars","xgAgainstBars"]}[page]||[];
+  var slots={overview:["topPointsBars"],prediction:["titleBars","calibChart"],forecast:["titleBars27"],players:["playerBars","playerScatter"],sentiment:["attBars"],xg:["xgScatter","xgForBars","xgAgainstBars"],benchmark:["benchScoreBars","benchGoalsBars","benchHomeChart"]}[page]||[];
   slots.forEach(function(id){var e=$(id);if(e){e.classList.add("chart-slot","loading")}});
   setTimeout(function(){
     var SERIES=[cssVar("--s1"),cssVar("--s2"),cssVar("--s3"),cssVar("--s4"),cssVar("--s5"),cssVar("--s6")];
@@ -1588,6 +1749,11 @@ function renderPage(page){
     if(page==="forecast"){bars($("titleBars27"),SIM27.slice(0,4).map(function(r){return[r[0],r[1]]}),44.9,fmtPct,"",SERIES);buildLiveBars27()}
     if(page==="players"){bars($("playerBars"),PLAYERS.slice(0,8).map(function(p){return[p[0].split(" ").slice(-1)[0],p[6]]}),74.2,function(v){return v.toFixed(1)},"gold");playerScatter()}
     if(page==="sentiment"){bars($("attBars"),ATT,25054,fmtInt,"navy")}
+    if(page==="benchmark"){
+      bars($("benchScoreBars"),[["Premier League",23],["Bundesliga",23],["La Liga",22],["Serie A",17],["Ligue 1",17],["SPL",9]],25,fmtInt,"",SERIES);
+      bars($("benchGoalsBars"),[["Bundesliga",3.14],["SPL",3.01],["Ligue 1",2.99],["Premier League",2.93],["La Liga",2.62],["Serie A",2.57]],3.14,fmt2,"accent");
+      benchHomeChart();
+    }
     if(page==="xg"){xgScatter(true);
       bars($("xgForBars"),XG.slice(0,5).map(function(r){return[r[0],r[3]]}),2.68,fmt2,"accent");
       var def=XG.slice().sort(function(a,b){return a[4]-b[4]}).slice(0,5);
@@ -1597,7 +1763,7 @@ function renderPage(page){
 }
 
 /* ---------------- tabs ---------------- */
-var PAGES=["overview","prediction","forecast","players","sentiment","xg"];
+var PAGES=["overview","prediction","forecast","players","sentiment","xg","benchmark"];
 function showPage(page,focus){
   if(PAGES.indexOf(page)<0)page="overview";
   PAGES.forEach(function(p){
@@ -1707,6 +1873,7 @@ document.querySelectorAll("[data-dl]").forEach(function(btn){
     if(kind==="sim27")downloadCSV("prediction_2627_simulation.csv","team,title_pct,top4_pct,relegated_pct,mean_points,simulations\n"+SIM27.map(function(r){return r.join(",")+",100000"}).join("\n")+"\n","2026/27 forecast CSV downloaded");
     if(kind==="players")downloadCSV("player_valuation_model.csv","player,club,position,age,goals,assists,model_score\n"+PLAYERS.map(function(p){return [p[0],p[1],p[2],p[3],p[4],p[5],p[6]].join(",")}).join("\n")+"\n","Player model CSV downloaded");
     if(kind==="xg")downloadCSV("xg_team_estimates.csv","team,goals_for,goals_against,est_xg_per_match,est_xga_per_match\n"+XG.map(function(r){return r.join(",")}).join("\n")+"\n","xG estimates CSV downloaded");
+    if(kind==="bench")downloadCSV("benchmark_6_leagues.csv","league,capture,access,fan,ai,commercial,total,goals_per_match,home_win_pct,draw_pct,away_win_pct,home_pts_share\nPremier League,5,3,5,5,5,23,2.93,41,24,35,54\nBundesliga,5,4,5,5,4,23,3.14,43,24,33,56\nLa Liga,5,5,4,4,4,22,2.62,44,26,30,57\nSerie A,4,3,3,4,3,17,2.57,40,27,33,53\nLigue 1,4,4,3,3,3,17,2.99,44,23,33,56\nSPL,2,2,2,1,2,9,3.01,44.1,22.9,33.0,56\n","Benchmark CSV downloaded");
   });
 });
 
