@@ -433,6 +433,15 @@
   .run-track{height:16px;margin-bottom:18px}
   .run-track .fill{background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--gold-bright))}
   .snap-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .snap-stats-6{grid-template-columns:repeat(3,1fr)}
+  .today-model{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px;align-items:start}
+  .today-model>.panel{margin-bottom:16px}
+  .today-rows{border-top:1px solid var(--line);margin:12px 0}
+  .today-rows div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+  .today-rows div span:first-child{color:var(--muted)}
+  .today-rows div span:last-child{font-weight:700;text-align:right}
+  @media (max-width:980px){.today-model{grid-template-columns:1fr}}
+  @media (max-width:640px){.snap-stats-6{grid-template-columns:1fr 1fr}}
   .snap-stat{background:var(--band);border-radius:16px;padding:18px;text-align:center}
   .snap-stat .v{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-feature-settings:"zero" 1,"tnum" 1;font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:600;display:block;line-height:1.1}
   .snap-stat .l{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;display:block;margin-top:5px}
@@ -831,10 +840,10 @@
       <div class="card">
         <span class="tag tag-measured">Measured</span>
         <h3 style="margin-top:10px">Fan, Attendance and Matchday</h3>
-        <p>Measured home gates and home advantage, with practical ideas to grow attendance. Al-Ahli averaged <strong>25,054</strong> per home game in 2025/26.</p>
+        <p>Multi-source home gates and home advantage, with ideas to extend what already works. Al-Ahli averaged about <strong>23,400</strong> per home game in 2025/26; the league average was about 7,800.</p>
         <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="detail"><div class="detail-in"><div class="detail-body">
-          <p>Al-Nassr (23,396) and Al-Ittihad (21,376) follow Al-Ahli among the published averages. Home teams also took <strong>56% of all points</strong> — the matchday setting matters on the pitch as well as in the stands.</p>
+          <p>Al-Riyadh averaged about 1,942, so the gap was about <strong>12×</strong>, not a single-source outlier. Utilisation was about 34%. In 2026/27 so far the average is about 7,159, with fixture mix still uneven — do not annualise it. Home teams also took <strong>56% of all points</strong> in 2025/26.</p>
         </div></div></div>
         <a class="go" href="#matchday" data-goto="matchday">Open fan &amp; matchday <span class="arr" aria-hidden="true">→</span></a>
       </div>
@@ -851,10 +860,10 @@
       <div class="card">
         <span class="tag tag-modelled">Modelled</span>
         <h3 style="margin-top:10px">2026/27 Simulation</h3>
-        <p>A pre-season-strength simulation, not a live forecast: 100,000 seasons from 2025/26 strengths. Al-Nassr win <strong>45.1%</strong> of them.</p>
+        <p>A pre-season-strength counterfactual, <strong>not today's forecast</strong>: 100,000 seasons from 2025/26 strengths. Al-Nassr win <strong>45.1%</strong> of those counterfactual seasons.</p>
         <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="detail"><div class="detail-in"><div class="detail-body">
-          <p>Al-Hilal win 32.8%. The run does <strong>not</strong> condition on points already banked in 2026/27, so read it as a strength check, not a table projection. The measured snapshot sits beside it on the tab.</p>
+          <p>Al-Hilal win 32.8% of the counterfactual. Reality at 13 Dec 2026 is different: Al-Hilal 37 points in 14, Al-Nassr 37 in 15. The run does <strong>not</strong> condition on banked points; a today-vs-model panel sits next to the table on the tab.</p>
         </div></div></div>
         <a class="go" href="#forecast" data-goto="forecast">Open the simulation <span class="arr" aria-hidden="true">→</span></a>
       </div>
@@ -864,7 +873,7 @@
         <p>How SPL runs analytics next to Europe's top 5 leagues. On the pitch it already looks like one: <strong>3.01 goals per match</strong>.</p>
         <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="detail"><div class="detail-in"><div class="detail-body">
-          <p>Off the pitch, the gap is infrastructure: centralised tracking, equal club access, and a fan analytics product. The scorecard and the evidence behind it are on the tab.</p>
+          <p>SPL scores about <strong>16/25</strong>: it bought the platform Europe built through Stats Perform / Opta Vision. The remaining gap is the owned, fan-visible layer. Evidence and dates are on the tab.</p>
         </div></div></div>
         <a class="go" href="#benchmark" data-goto="benchmark">Open the benchmark <span class="arr" aria-hidden="true">→</span></a>
       </div>
@@ -915,15 +924,15 @@
       <h3>What a club should do with this</h3>
       <p class="sub">Actions drawn from the measured home and away splits. The points gains are arithmetic, 0.5 × 17 away matches = 8.5 points, not forecasts.</p>
       <ul class="actions-list">
-        <li><span class="an">A1</span><div><strong>Fix away form first, if you are mid-table or lower</strong><p>Plus 0.5 points per away match is 8 to 9 extra points over a season. That lifts Al-Fateh from 37 points, 11th, to roughly 45, 8th. Start with travel, recovery and the away game plan before new signings.</p></div></li>
-        <li><span class="an">A2</span><div><strong>Turn home draws into wins, if you are chasing the title</strong><p>Al-Hilal drew 9 games, 4 at home, and lost the title by 2 points. Converting 2 home draws into wins is 4 extra points and the championship.</p></div></li>
-        <li><span class="an">A3</span><div><strong>Win one away game, if you are fighting relegation</strong><p>One away win is 3 points. The gap between safety, Al-Riyadh on 30, and relegation, Damac on 29, was a single point.</p></div></li>
+        <li><span class="an">A1</span><div><strong>Fix away form first, if you are mid-table or lower</strong><p>Plus 0.5 points per away match is 8 to 9 extra points over a season. Current reality shows why it matters now: Al-Fateh are joint-bottom in 2026/27, Abha are bottom and winless on 5 points, while promoted Al-Diriyah (10th, 17 points) and Al-Faisaly (13th, 14) are holding their own. Start with travel, recovery and the away game plan before new signings.</p></div></li>
+        <li><span class="an">A2</span><div><strong>Protect home form, if you are chasing the title</strong><p>The 2025/26 lesson still holds, but the current picture has flipped: Al-Hilal have drawn only once in 14 matches and sit on 37 points with a game in hand, while Al-Nassr are level on 37 in 15, kept there by an 8-0-0 home record. Home wins, not unbeaten draws, are setting the pace today.</p></div></li>
+        <li><span class="an">A3</span><div><strong>Win one away game, if you are fighting relegation</strong><p>One away win is 3 points. In 2025/26 the gap between safety, Al-Riyadh on 30, and relegation, Damac on 29, was a single point. Today Abha, winless on 5 points, show how quickly that arithmetic bites.</p></div></li>
       </ul>
     </div>
 
     <div class="update-strip rv">
       <span class="u-lab">2026/27 update</span>
-      <p>Current season, snapshot only: 394 goals in 133 matches as of 12 Dec 2026. Ivan Toney (Al-Ahli) leads the scoring with 19 goals. Al-Hilal and Al-Nassr are level on 37 points, Al-Hilal with a game in hand. Source: Sportsmole, read 13 Dec 2026. <a href="#forecast" data-goto="forecast"><strong>Open the 26/27 Simulation: 100,000 pre-season-strength simulations →</strong></a></p>
+      <p>Current season at 13 Dec 2026: 394 goals in 133 matches. Al-Hilal have 37 points in 14, Al-Nassr 37 in 15, Al-Qadsiah 34 and Al-Ahli 31. Ivan Toney (Al-Ahli) leads the scoring, with his total reported as 18 or 19 goals depending on source — flagged, not hidden. The AFC Asian Cup has been postponed to 23 Dec 2027–21 Jan 2028, so no winter-break assumption sits behind this season's calendar. Verified 13 Dec 2026. <a href="#forecast" data-goto="forecast"><strong>Open the 26/27 Simulation: 100,000 pre-season-strength simulations →</strong></a></p>
     </div>
 
     <div class="method rv" style="margin-top:16px">
@@ -993,8 +1002,8 @@
     </div>
 
     <div class="panel rv">
-      <div class="panel-head"><h3>Matchup explorer</h3><span class="tag tag-modelled">Modelled</span></div>
-      <p class="sub">Pick any fixture. The engine estimates it live in your browser using the same Poisson model: win, draw and loss probabilities, expected goals, and the single most likely scoreline.</p>
+      <div class="panel-head"><h3>Matchup explorer — 2025/26 rates only</h3><span class="tag tag-modelled">Modelled · 2025/26 rates</span></div>
+      <p class="sub"><strong>Labelled clearly: this explorer uses 2025/26 attack and defence rates only.</strong> It is not recalibrated to 2026/27 form, squads or banked results. Pick any fixture and the engine estimates it live in your browser from those 2025/26 rates: win, draw and loss probabilities, expected goals, and the single most likely scoreline.</p>
       <div class="matchup-controls">
         <div><label for="homeSel">Home team</label><div class="sel-wrap"><select id="homeSel"></select><svg class="sel-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></div></div>
         <div class="vs" aria-hidden="true">vs</div>
@@ -1008,9 +1017,9 @@
       <p class="score-line" id="scoreLine"></p>
       <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="detail"><div class="detail-in"><div class="detail-body">
-        <p>The estimate updates the moment either team changes — no stored table is being looked up. <strong>Check it against the stored model run:</strong> Al-Nassr at home to Al-Hilal is estimated at 45.8% / 24.9% / 29.4%, model expected goals 1.58–1.21 from attack/defence rates, most likely score 1–1 (11.8%). Al-Riyadh at home to Al-Nassr is estimated at 5.2% / 11.0% / 83.7%. The live engine and the stored run agree, because both use the same rates and factors.</p>
+        <p>The estimate updates the moment either team changes — no stored table is being looked up. <strong>On 2025/26 rates only</strong>, Al-Nassr at home to Al-Hilal is estimated at 45.8% / 24.9% / 29.4%, model expected goals 1.58–1.21, most likely score 1–1 (11.8%). <strong>That is not a current price:</strong> current models at 13 Dec 2026 make Al-Hilal favourites away at Al-Nassr, roughly 31% / 24% / 46%. The gap between those two lines is exactly what a season of new evidence does.</p>
       </div></div></div>
-      <p class="source-note"><strong>Stored run:</strong> model run Dec 2026, generated by this project. The live engine above uses the identical rates and factors.</p>
+      <p class="source-note"><strong>Basis:</strong> 2025/26 rates only, model run Dec 2026, generated by this project. Current-model comparison verified 13 Dec 2026. Do not read this explorer as a 2026/27 forecast.</p>
     </div>
 
     <div class="panel rv">
@@ -1053,20 +1062,20 @@
 
     <div class="panel rv">
       <div class="panel-head"><h3>The season so far, measured</h3><span class="tag tag-measured">Measured</span></div>
-      <p class="sub">The verified snapshot the simulation is read against — and the banked reality it deliberately does not condition on. Full per-team 2026/27 tables were not available from a verified source at build time, so only these anchors are stated as measured.</p>
+      <p class="sub">Reality at 13 Dec 2026 — the banked season this counterfactual deliberately does not condition on. Read the simulation against this, never instead of it.</p>
       <div class="snap-stats">
         <div class="snap-stat"><span class="v">133</span><span class="l">Matches played</span></div>
         <div class="snap-stat"><span class="v">394</span><span class="l">Goals · 2.96 per match</span></div>
         <div class="snap-stat"><span class="v">37 pts</span><span class="l">Al-Hilal &amp; Al-Nassr, level</span></div>
-        <div class="snap-stat"><span class="v">19</span><span class="l">Toney goals · top scorer</span></div>
+        <div class="snap-stat"><span class="v">18/19</span><span class="l">Toney goals · disputed total</span></div>
       </div>
-      <p style="margin:0;color:var(--ink-2);font-size:.95rem">Al-Hilal hold a game in hand over Al-Nassr, which is why the model and the table can disagree about who is really ahead: level on points is not level on opportunity. Scoring is running slightly cooler than last season — 2.96 goals per match against 3.01 — and the model's rates are scaled to that environment.</p>
-      <p class="source-note"><strong>Source:</strong> Sportsmole 2026/27 coverage, read 13 Dec 2026; snapshot as of 12 Dec 2026.</p>
+      <p style="margin:0;color:var(--ink-2);font-size:.95rem">Al-Hilal have 37 points in 14 matches; Al-Nassr have 37 in 15. Al-Qadsiah have 34 and Al-Ahli 31. Promoted Al-Diriyah are 10th on 17 points and Al-Faisaly 13th on 14, while Abha are bottom, winless, on 5. Level on points is not level on opportunity — and none of these banked points is inside the simulation below. Scoring is running slightly cooler than last season, 2.96 goals per match against 3.01.</p>
+      <p class="source-note"><strong>Source:</strong> 2026/27 reality check verified 13 Dec 2026 (133 matches, 394 goals). Toney's scoring total is reported as 18 or 19 depending on source.</p>
     </div>
 
     <div class="finding rv">
       <span class="flab">Finding · Modelled</span>
-      <blockquote>In 100,000 simulated 2026/27 seasons from pre-season strengths, Al-Nassr win the title 45.1% of the time and Al-Hilal 32.8%. The same four clubs as last season hold 100.0% of the title probability. At the bottom, the three promoted clubs — Abha, Al-Faisaly and Al-Diriyah, each modelled at a published replacement-level rate (below), because no measured SPL rates exist for them — carry the highest relegation probabilities, led by Al-Diriyah, the First Division play-off winner, at 82.1%.</blockquote>
+      <blockquote>Counterfactual, not today's forecast: in 100,000 simulated 2026/27 seasons from pre-season strengths only, Al-Nassr win the title 45.1% of the time and Al-Hilal 32.8%. Do not read 45.1% as Al-Nassr's chance from here — Al-Hilal hold a game in hand today. The same four clubs as last season hold 100.0% of the title probability. At the bottom, the three promoted clubs — Abha, Al-Faisaly and Al-Diriyah, each modelled at a published replacement-level rate (below), because no measured SPL rates exist for them — carry the highest relegation probabilities, led by Al-Diriyah, the First Division play-off winner, at 82.1%.</blockquote>
       <div class="finding-actions">
         <button class="like-btn" type="button" data-like aria-pressed="false">
           <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="heart-fill" d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.3C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>
@@ -1079,15 +1088,16 @@
       <h3>Method <span class="tag tag-modelled">Modelled</span></h3>
       <p>Identical engine to page 01: each fixture's expected goals combine the home club's attack rate with the away club's defensive rate, with home factor 1.12 and away factor 0.89, and goals are drawn from a Poisson distribution. Two things change for 2026/27. First, the run is <strong>100,000 full seasons</strong> instead of 10,000, which tightens every probability. Second, team rates are the measured 2025/26 rates scaled by <strong>0.984</strong>, the ratio of this season's measured scoring (394 goals in 133 matches, 2.96 per match) to last season's (3.01 per match).</p>
       <span class="formula">2026/27 rate = 2025/26 measured rate × (2.96 ÷ 3.01) · 100,000 seasons simulated</span>
-      <p>Two honest limits. First, strengths are carried from last season's measured rates: <strong>the model does not condition on banked points or results so far</strong>, because a verified per-team 2026/27 table was not available at build time — only the snapshot anchors above. That is why this tab is labelled a pre-season-strength simulation, not a live forecast. Second, the field is the 2026/27 field: the 15 clubs that stayed up from 2025/26 plus the three clubs promoted from the First Division League. <strong>Damac, Al-Okhdood and Al-Najma were relegated in 2025/26 and are not in this run.</strong> The promoted clubs are named: <strong>Abha</strong>, First Division champions, promoted 11 May 2026; <strong>Al-Faisaly</strong>, runners-up, promoted 20 May 2026; and <strong>Al-Diriyah</strong>, play-off winners, promoted 28 May 2026. Source for the promoted clubs and dates: Wikipedia, 2026-27 Saudi Pro League, verified 13 Dec 2026.</p>
+      <p>Two honest limits. First, strengths are carried from last season's measured rates: <strong>the model does not condition on banked points or results so far</strong>, even though the reality anchors above are now known. That is why this tab is labelled a pre-season-strength counterfactual, not a current forecast, and why a today-vs-model panel sits next to the table. Second, the field is the 2026/27 field: the 15 clubs that stayed up from 2025/26 plus the three clubs promoted from the First Division League. <strong>Damac, Al-Okhdood and Al-Najma were relegated in 2025/26 and are not in this run.</strong> The promoted clubs are certain: <strong>Abha</strong> (First Division champions), <strong>Al-Faisaly</strong> (runners-up) and <strong>Al-Diriyah</strong> (play-off winners), all promoted in May 2026. Exact promotion dates conflict across sources, so only the month and year are stated here. Verified 13 Dec 2026.</p>
+      <p><strong>Calendar note:</strong> the AFC Asian Cup has been postponed to <strong>23 Dec 2027–21 Jan 2028</strong>. Nothing in this tab assumes a winter break in 2026/27.</p>
       <p><strong>Promoted-club rates, published in full.</strong> The three clubs have no measured SPL rates, so they are <strong>not</strong> modelled identically. Replacement level is defined from measured data: the average attack and defence rates of the three clubs relegated in 2025/26 — attack 0.89, defence 1.97 goals per match. A stated step by promotion route is then applied: champions 5% stronger than replacement, runners-up at replacement, play-off winners 5% weaker. The exact rates used, before the 0.984 scaling applied to every club, are:</p>
       <div class="table-scroll">
         <table class="stack" id="promotedRates">
           <thead><tr><th>Promoted club</th><th>Route</th><th>Attack rate</th><th>Defence rate</th><th>Relegated %</th><th>Mean pts</th></tr></thead>
           <tbody>
-            <tr><td class="team" data-l="Club">Abha</td><td class="plain" data-l="Route">Champions, 11 May 2026</td><td data-l="Attack">0.93</td><td data-l="Defence">1.88</td><td data-l="Relegated %">55.4</td><td data-l="Mean pts">28.6</td></tr>
-            <tr><td class="team" data-l="Club">Al-Faisaly</td><td class="plain" data-l="Route">Runners-up, 20 May 2026</td><td data-l="Attack">0.89</td><td data-l="Defence">1.97</td><td data-l="Relegated %">70.3</td><td data-l="Mean pts">26.2</td></tr>
-            <tr><td class="team" data-l="Club">Al-Diriyah</td><td class="plain" data-l="Route">Play-off winners, 28 May 2026</td><td data-l="Attack">0.85</td><td data-l="Defence">2.07</td><td data-l="Relegated %">82.1</td><td data-l="Mean pts">23.9</td></tr>
+            <tr><td class="team" data-l="Club">Abha</td><td class="plain" data-l="Route">Champions, May 2026</td><td data-l="Attack">0.93</td><td data-l="Defence">1.88</td><td data-l="Relegated %">55.4</td><td data-l="Mean pts">28.6</td></tr>
+            <tr><td class="team" data-l="Club">Al-Faisaly</td><td class="plain" data-l="Route">Runners-up, May 2026</td><td data-l="Attack">0.89</td><td data-l="Defence">1.97</td><td data-l="Relegated %">70.3</td><td data-l="Mean pts">26.2</td></tr>
+            <tr><td class="team" data-l="Club">Al-Diriyah</td><td class="plain" data-l="Route">Play-off winners, May 2026</td><td data-l="Attack">0.85</td><td data-l="Defence">2.07</td><td data-l="Relegated %">82.1</td><td data-l="Mean pts">23.9</td></tr>
           </tbody>
         </table>
       </div>
@@ -1101,7 +1111,7 @@
         <div class="bars" id="titleBars27"></div>
         <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="detail"><div class="detail-in"><div class="detail-body">
-          <p>Against the 2025/26 run, the favourite's edge narrows slightly: Al-Nassr 45.1% here against 46.7% there, Al-Hilal 32.8% against 32.0%. The top-four picture barely moves: <strong>Al-Nassr 99.7%, Al-Hilal 99.5%, Al-Ahli 97.6%, Al-Qadsiah 96.9%</strong>. The measured snapshot agrees on the cast — Al-Hilal and Al-Nassr level on 37 points — even though this simulation does not condition on those banked points.</p>
+          <p>Against the 2025/26 run, the favourite's edge narrows slightly: Al-Nassr 45.1% here against 46.7% there, Al-Hilal 32.8% against 32.0%. The top-four picture barely moves: <strong>Al-Nassr 99.7%, Al-Hilal 99.5%, Al-Ahli 97.6%, Al-Qadsiah 96.9%</strong>. Reality has already moved past the cast list: Al-Hilal 37 in 14, Al-Nassr 37 in 15, Al-Qadsiah 34, Al-Ahli 31. This counterfactual does not condition on any of those banked points.</p>
         </div></div></div>
         <p class="source-note"><strong>Model output:</strong> 100,000 full-season Monte Carlo simulations, this project, Dec 2026. Rates from FBref 2025/26 scaled to the measured 2026/27 scoring environment (Sportsmole, read 13 Dec 2026).</p>
       </div>
@@ -1127,10 +1137,11 @@
       </div>
     </div>
 
+    <div class="today-model">
     <div class="panel rv">
-      <div class="panel-head"><h3>Full simulation table 2026/27 — pre-season strengths, not a live forecast</h3><span class="tag tag-modelled">Modelled</span></div>
+      <div class="panel-head"><h3>Full simulation table 2026/27 — pre-season-strength counterfactual, not today's forecast</h3><span class="tag tag-modelled">Modelled</span></div>
       <p class="sub">100,000 simulated seasons from pre-season strengths. Mean points are full-season model means with no banked points included: the real season is roughly 15 rounds in, so compare the order with the snapshot, not the totals.</p>
-      <p class="run-label"><strong>Run label — read this with the table:</strong> 2026/27 <strong>pre-season-strength simulation, not a live forecast</strong> — it does not condition on banked points or results so far. 100,000 simulations, run Dec 2026. Field: the full 18 clubs — the 15 that stayed up from 2025/26 plus the 3 promoted from the First Division League, each at its published replacement-level rate above: <strong>Abha</strong> (champions, attack 0.93 / defence 1.88), <strong>Al-Faisaly</strong> (runners-up, 0.89 / 1.97) and <strong>Al-Diriyah</strong> (play-off winners, 0.85 / 2.07). Damac, Al-Okhdood and Al-Najma (relegated in 2025/26) are excluded. Promoted clubs, dates and source: Wikipedia, 2026-27 Saudi Pro League, verified 13 Dec 2026. Returning strengths are measured 2025/26 rates scaled by 0.984. These are model probabilities, not betting odds.</p>
+      <p class="run-label"><strong>Run label — read this with the table:</strong> 2026/27 <strong>pre-season-strength simulation, not a live forecast</strong> — it does not condition on banked points or results so far. 100,000 simulations, run Dec 2026. Field: the full 18 clubs — the 15 that stayed up from 2025/26 plus the 3 promoted from the First Division League, each at its published replacement-level rate above: <strong>Abha</strong> (champions, attack 0.93 / defence 1.88), <strong>Al-Faisaly</strong> (runners-up, 0.89 / 1.97) and <strong>Al-Diriyah</strong> (play-off winners, 0.85 / 2.07). Damac, Al-Okhdood and Al-Najma (relegated in 2025/26) are excluded. Promoted clubs Abha, Al-Faisaly and Al-Diriyah are certain (May 2026; exact dates conflict across sources). Verified 13 Dec 2026. Returning strengths are measured 2025/26 rates scaled by 0.984. These are model probabilities, not betting odds.</p>
       <div class="table-scroll">
         <table class="stack" id="simTable27">
           <thead><tr><th>Team</th><th>Title %</th><th>Top 4 %</th><th>Relegated %</th><th>Mean pts</th></tr></thead>
@@ -1148,6 +1159,23 @@
         </button>
       </div>
       <p class="source-note"><strong>Download:</strong> model-output CSV only — this project's 100,000-simulation results, including each promoted club's published attack and defence rates. Run Dec 2026.</p>
+    </div>
+    <aside class="panel rv" aria-label="Today versus model">
+      <div class="panel-head"><h3>Today vs model</h3><span class="tag tag-measured">Reality · 13 Dec 2026</span></div>
+      <p class="sub">The table beside this panel is a <strong>pre-season-strength counterfactual</strong>. This panel is the season as it actually stands. Al-Nassr 45.1% is not today's forecast.</p>
+      <div class="today-rows">
+        <div><span>Matches / goals</span><span>133 · 394 goals</span></div>
+        <div><span>Al-Hilal</span><span>37 pts in 14</span></div>
+        <div><span>Al-Nassr</span><span>37 pts in 15</span></div>
+        <div><span>Al-Qadsiah</span><span>34 pts</span></div>
+        <div><span>Al-Ahli</span><span>31 pts</span></div>
+        <div><span>Al-Diriyah (promoted)</span><span>10th · 17 pts</span></div>
+        <div><span>Al-Faisaly (promoted)</span><span>13th · 14 pts</span></div>
+        <div><span>Abha (promoted)</span><span>Bottom · 5 pts, winless</span></div>
+      </div>
+      <p style="color:var(--ink-2);font-size:.94rem;margin:0">Where the counterfactual already misses: it gave Al-Diriyah 82.1% relegation risk and Al-Faisaly 70.3%, yet both sit outside the drop zone today. It gave Abha the best survival chance of the three, 55.4% relegation risk, yet Abha are bottom and winless. That is the honest use of this table: it shows what pre-season strength alone expected, so today's over- and under-performance can be measured against it.</p>
+      <p class="source-note"><strong>Verified:</strong> 13 Dec 2026. AFC Asian Cup postponed to 23 Dec 2027–21 Jan 2028; no winter-break implication for 2026/27.</p>
+    </aside>
     </div>
   </section>
 
@@ -1177,6 +1205,8 @@
         <li>Top scorer 2025/26: Julián Quiñones, 33 goals. Ivan Toney second on 32 (one other source lists 31; the gap is flagged, not hidden).</li>
         <li>Most assists: João Félix, 13, which is why a 20-goal season scores 59.5, third overall.</li>
         <li>Corrections verified 13 Dec 2026, 2025/26 only: Quiñones assists 4, Roger Martínez assists 2 (age 31), Marcos Leonardo assists 1, Wijnaldum assists 6, Moussa Diaby assists 7, Benzema assists 2. Scores in the table and CSV use these corrected figures.</li>
+        <li><strong>Current clubs at 13 Dec 2026</strong> (2025/26 clubs kept as the season record in the table): Roger Martínez is now at <strong>Al-Shabab</strong> (2025/26: Al-Taawoun), Georginio Wijnaldum at <strong>Al-Ittihad</strong> (2025/26: Al-Ettifaq), Marcos Leonardo at <strong>Ajax</strong> (2025/26: Al-Hilal), Moussa Diaby at <strong>Bayer Leverkusen</strong> (2025/26: Al-Ittihad), and Karim Benzema is a <strong>free agent</strong>.</li>
+        <li><strong>2026/27 scoring context, disputed totals flagged:</strong> Ivan Toney leads the current season with 18 or 19 goals depending on source; Cristiano Ronaldo is on 10 or 11, also disputed. New-name context outside this 2025/26 index: Al-Hilal added Watkins (10 goals so far) and Martinelli (8), and En-Nesyri is among the current-season names a 2026/27 index would need to include. None of them is scored here, because this index is 2025/26 only.</li>
         <li>Karim Benzema — current status: <strong>Free agent</strong> as of 13 Dec 2026. He is not listed under a Saudi club as his current club. Al-Hilal terminated his contract by mutual consent on 31 Aug 2026, no new club has been announced, he has not announced retirement, and he remains a Saudi Pro League ambassador until 2030. His 2025/26 season record is the split below, not a current club.</li>
         <li>Benzema 2025/26 split: Al-Ittihad — 14 apps, 8 goals, 0 assists; then Al-Hilal from 2 Feb 2026 — 10 apps, 9 goals, 2 assists. Total: 17 goals, 2 assists, score 25.9.</li>
       </ul>
@@ -1194,7 +1224,7 @@
         <div class="bars" id="playerBars"></div>
         <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="detail"><div class="detail-in"><div class="detail-body">
-          <p>Fourth is Roger Martínez at 44.6: <strong>23 goals and 2 assists for Al-Taawoun at age 31</strong>, the highest score outside the three headline names, from a club that finished 6th.</p>
+          <p>Fourth is Roger Martínez at 44.6: <strong>23 goals and 2 assists for Al-Taawoun in 2025/26 at age 31</strong> (now at Al-Shabab), the highest score outside the three headline names, from a club that finished 6th.</p>
         </div></div></div>
         <p class="source-note"><strong>Inputs:</strong> goals and assists, FBref 2025/26, read 13 Dec 2026. Score: this project's model.</p>
       </div>
@@ -1212,7 +1242,7 @@
 
     <div class="panel rv">
       <div class="panel-head"><h3>Player index, full sample</h3><span class="tag tag-modelled">Modelled</span></div>
-      <p class="sub">Twelve players. Goal contributions are goals plus assists. Verdicts are this project's reading of the measured numbers. <strong>Press any player row for the working behind the score.</strong></p>
+      <p class="sub">Twelve players, scored on 2025/26 output. Club shows <strong>current club at 13 Dec 2026</strong>, with the 2025/26 club kept as the season record where it differs. <strong>Press any player row for the working behind the score.</strong></p>
       <div class="search-row">
         <div class="search-field">
           <input type="search" id="playerSearch" placeholder="Filter by player or club…" aria-label="Filter players by name or club" />
@@ -1224,7 +1254,7 @@
       </div>
       <div class="table-scroll">
         <table class="stack" id="playerTable">
-          <thead><tr><th>Player</th><th>Club</th><th>Pos</th><th>Age</th><th>Goals</th><th>Assists</th><th>G+A</th><th>Score</th><th>Reading</th></tr></thead>
+          <thead><tr><th>Player</th><th>Current club · 2025/26 club</th><th>Pos</th><th>Age</th><th>Goals</th><th>Assists</th><th>G+A</th><th>Score</th><th>Reading</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -1254,7 +1284,7 @@
 
     <div class="finding rv">
       <span class="flab">Finding · Measured</span>
-      <blockquote>Clubs start from very different attendance baselines. Among the published 2025/26 averages, Al-Ahli drew 25,054 per home match and Al-Riyadh 891 — a 28-to-1 gap. Read kindly, that is not a verdict on any supporter base; it is a map of where matchday growth has the most room to help.</blockquote>
+      <blockquote>Clubs start from very different attendance baselines. On a multi-source view of 2025/26, Al-Ahli averaged about 23,400 per home match and Al-Riyadh about 1,942 — a gap of about 12-to-1. The league average was about 7,800, utilisation about 34%, and complete season totals cluster at 2.33 to 2.37 million. Read kindly, that is not a verdict on any supporter base; it is a map of where matchday growth has the most room to help.</blockquote>
       <div class="finding-actions">
         <button class="like-btn" type="button" data-like aria-pressed="false">
           <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="heart-fill" d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.3C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>
@@ -1265,32 +1295,34 @@
 
     <div class="panel rv">
       <div class="panel-head"><h3>The attendance picture at a glance</h3><span class="tag tag-measured">Measured</span></div>
-      <p class="sub">Press any figure for the detail behind it. Attendance averages are the published per-club figures for 2025/26; home-advantage figures cover all 306 matches.</p>
-      <div class="snap-stats" role="group" aria-label="Attendance and home advantage figures — press one for detail">
-        <button class="snap-stat" type="button" data-att-stat="top" aria-pressed="true"><span class="v">25,054</span><span class="l">Highest published average · Al-Ahli</span></button>
-        <button class="snap-stat" type="button" data-att-stat="low" aria-pressed="false"><span class="v">891</span><span class="l">Lowest published average · Al-Riyadh</span></button>
-        <button class="snap-stat" type="button" data-att-stat="gap" aria-pressed="false"><span class="v">28.1×</span><span class="l">Gap between those averages</span></button>
+      <p class="sub">Press any figure for the detail behind it. 2025/26 figures are a multi-source range (Wikipedia, Transfermarkt and Bain-based reporting, verified 13 Dec 2026), not a single-source average. Home-advantage figures cover all 306 matches.</p>
+      <div class="snap-stats snap-stats-6" role="group" aria-label="Attendance and home advantage figures — press one for detail">
+        <button class="snap-stat" type="button" data-att-stat="top" aria-pressed="true"><span class="v">≈23,400</span><span class="l">Highest average 2025/26 · Al-Ahli</span></button>
+        <button class="snap-stat" type="button" data-att-stat="low" aria-pressed="false"><span class="v">1,942</span><span class="l">Lowest average 2025/26 · Al-Riyadh</span></button>
+        <button class="snap-stat" type="button" data-att-stat="gap" aria-pressed="false"><span class="v">≈12×</span><span class="l">Gap between those averages</span></button>
+        <button class="snap-stat" type="button" data-att-stat="league" aria-pressed="false"><span class="v">≈7,800</span><span class="l">League average 2025/26</span></button>
+        <button class="snap-stat" type="button" data-att-stat="util" aria-pressed="false"><span class="v">≈34%</span><span class="l">Stadium utilisation 2025/26</span></button>
         <button class="snap-stat" type="button" data-att-stat="home" aria-pressed="false"><span class="v">56%</span><span class="l">Of all points taken at home</span></button>
       </div>
       <p class="snap-detail" id="attStatDetail" aria-live="polite"></p>
-      <p class="source-note"><strong>Sources:</strong> FBref, 2025-2026 Saudi Pro League Stats, read 13 Dec 2026 — per-club average home attendance and home/away results. Averages are shown per club; no league attendance total is quoted, because published totals disagree by roughly four times between sources.</p>
+      <p class="source-note"><strong>Sources:</strong> multi-source attendance range — Wikipedia, Transfermarkt and Bain-based reporting — verified 13 Dec 2026. Complete 2025/26 totals cluster at <strong>2.33 to 2.37 million</strong>. Home/away results: FBref 2025/26, read 13 Dec 2026.</p>
     </div>
 
     <div class="grid grid-2">
       <div class="panel rv">
-        <div class="panel-head"><h3>Average home attendance by club</h3><span class="tag tag-measured">Measured</span></div>
-        <p class="sub">The five published per-club averages for 2025/26. Only clubs with a verified published average are shown — the absence of a club here means no figure is quoted for it, nothing more.</p>
+        <div class="panel-head"><h3>2026/27 so far, average home attendance</h3><span class="tag tag-measured">Measured · partial season</span></div>
+        <p class="sub">League average so far: about <strong>7,159</strong>. Five clubs shown. <strong>Fixture mix is uneven this early — who has hosted the biggest fixtures shapes these averages — so do not annualise them.</strong></p>
         <div class="bars" id="attBars"></div>
         <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="detail"><div class="detail-in"><div class="detail-body">
-          <p>The top four published averages — Al-Ahli 25,054, Al-Nassr 23,396, Al-Ittihad 21,376 and Al-Hilal 17,976 — average <strong>21,951</strong> between them. Al-Riyadh's 891 is <strong>3.6% of Al-Ahli's average</strong> and about 4% of that top-four mean. Stadium size, fixture timing, ticket availability and the visiting club all shape a gate, so an average is a starting point for planning, not a measure of loyalty.</p>
+          <p>So far in 2026/27: Al-Ittihad 20,078, Al-Nassr 17,755, Al-Hilal 17,345, Al-Ahli 12,833 and Al-Riyadh 4,700, against a league average of about 7,159. Al-Ahli to Al-Riyadh is only about 2.7× so far, against about 12× across the full 2025/26 multi-source range — fixture mix, not a settled trend. Stadium size, timing, ticket availability and the visiting club all shape a gate, so an average is a starting point for planning, not a measure of loyalty.</p>
         </div></div></div>
-        <p class="source-note"><strong>Source:</strong> FBref, 2025-2026 Saudi Pro League Stats, read 13 Dec 2026. Average attendance per home match.</p>
+        <p class="source-note"><strong>Source:</strong> 2026/27 attendance so far, verified 13 Dec 2026. Partial season, uneven fixture mix — not annualised. Full-season 2025/26: Al-Ahli ≈23,400, Al-Riyadh 1,942, league ≈7,800, utilisation ≈34%, totals 2.33–2.37 million.</p>
       </div>
 
       <div class="panel rv">
-        <div class="panel-head"><h3>Explore a club's gate</h3><span class="tag tag-measured">Measured</span></div>
-        <p class="sub">Press a club to see its published average in context: share of the highest gate, distance to it, and the season scale it implies over 17 home matches.</p>
+        <div class="panel-head"><h3>Explore a club's gate, 2026/27 so far</h3><span class="tag tag-measured">Measured · partial</span></div>
+        <p class="sub">Press a club to see its average so far in context: share of the highest gate so far, distance to it, and how it compares with the league average so far. Fixture mix caveat applies — nothing here is annualised.</p>
         <div class="att-clubs" id="attClubs" role="group" aria-label="Choose a club"></div>
         <div class="att-readout" id="attReadout" aria-live="polite"></div>
         <p class="source-note"><strong>Reading this kindly:</strong> a smaller gate can reflect a smaller stadium, a different neighbourhood, or a club still building its matchday habit. The useful question is what would help more local supporters come, and come back.</p>
@@ -1315,25 +1347,37 @@
     </div>
 
     <div class="panel rv">
-      <div class="panel-head"><h3>What could help attendance and matchday grow</h3><span class="tag tag-estimated">Actions, not scores</span></div>
-      <p class="sub">Six practical steps a club or league could pilot and measure. Each is framed as an offer to supporters, with a simple way to tell whether it helped. Press any step for more detail.</p>
+      <div class="panel-head"><h3>What SPL and clubs already do</h3><span class="tag tag-measured">Measured · 13 Dec 2026</span></div>
+      <p class="sub">Credit first. The actions below extend and measure these, they do not start from zero.</p>
+      <ul style="color:var(--ink-2);font-size:.95rem;padding-left:18px;margin:0">
+        <li style="margin-bottom:8px"><strong style="color:var(--ink)">WeBook ticketing</strong>, with entry prices from about SAR 5 to 10 — a low barrier to a first visit already exists.</li>
+        <li style="margin-bottom:8px"><strong style="color:var(--ink)">Al-Hilal fan zone</strong> and an <strong style="color:var(--ink)">Attendance Reward Programme</strong> — matchday experience and loyalty mechanics are already running at club level.</li>
+        <li style="margin-bottom:8px"><strong style="color:var(--ink)">SPL Fan of the Round</strong> — league-level recognition of supporters already exists.</li>
+        <li><strong style="color:var(--ink)">Family sections</strong> — dedicated family seating already exists in grounds.</li>
+      </ul>
+      <p class="source-note"><strong>Basis:</strong> reality check verified 13 Dec 2026. The genuine gap is measurement and extension: which of these moves repeat attendance, club by club, in aggregate.</p>
+    </div>
+
+    <div class="panel rv">
+      <div class="panel-head"><h3>Extend and measure: six matchday actions</h3><span class="tag tag-estimated">Actions, not scores</span></div>
+      <p class="sub">Six practical steps that <strong>extend what SPL and clubs already do</strong> — WeBook ticketing, fan zones, rewards, Fan of the Round, family sections — and measure whether each one helps. Press any step for more detail.</p>
       <ul class="actions-list">
-        <li><span class="an">M1</span><div><strong>Make the fixture easy to plan around</strong><p>Publish kick-off times, gate opening, parking and transport guidance early, in Arabic and English, in one place.</p>
+        <li><span class="an">M1</span><div><strong>Extend WeBook into one planning place</strong><p>WeBook already sells from about SAR 5 to 10. Extend it: kick-off times, gate opening, parking and transport guidance early, in Arabic and English, beside the ticket.</p>
           <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Measure:</strong> advance ticket sales by fixture and the share of tickets bought more than a week ahead. Certainty helps families and travelling supporters commit.</p></div></div></div></div></li>
-        <li><span class="an">M2</span><div><strong>Welcome first-time and family supporters</strong><p>Clear family seating, a friendly first-visit guide, and staff who can help with entry, seats and facilities.</p>
+        <li><span class="an">M2</span><div><strong>Extend family sections into a first-visit welcome</strong><p>Family sections already exist. Extend them: a friendly first-visit guide and staff who can help with entry, seats and facilities.</p>
           <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Measure:</strong> aggregate first-time ticket purchases and how many of those households return later in the season, reported only in totals.</p></div></div></div></div></li>
-        <li><span class="an">M3</span><div><strong>Fill the right-sized sections well</strong><p>Open and price sections so the crowd sits together, with atmosphere, safety and sightlines planned as one.</p>
+        <li><span class="an">M3</span><div><strong>Measure utilisation, then fill right-sized sections</strong><p>Utilisation was about 34% in 2025/26. Measure it section by section, then open and price sections so the crowd sits together, with atmosphere, safety and sightlines planned as one.</p>
           <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Measure:</strong> occupancy of opened sections and average gate by fixture type. A lively, comfortable stand encourages the next visit.</p></div></div></div></div></li>
-        <li><span class="an">M4</span><div><strong>Build local roots, club by club</strong><p>Schools, universities, workplaces and neighbourhood groups invited through the club, with community fixtures and open training moments.</p>
+        <li><span class="an">M4</span><div><strong>Extend local roots, club by club</strong><p>Build on existing community work: schools, universities, workplaces and neighbourhood groups invited through the club, with community fixtures and open training moments.</p>
           <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Measure:</strong> group attendance in aggregate and repeat group bookings. This is especially relevant where a club shares a city with larger neighbours: local belonging is built street by street.</p></div></div></div></div></li>
-        <li><span class="an">M5</span><div><strong>Get the matchday basics right</strong><p>Short entry queues, clear signs, water and food that move quickly, prayer facilities, shade where possible, and step-free access.</p>
+        <li><span class="an">M5</span><div><strong>Extend the fan-zone standard to the basics</strong><p>Al-Hilal's fan zone shows the standard. Extend it: short entry queues, clear signs, water and food that move quickly, prayer facilities, shade where possible, and step-free access.</p>
           <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Measure:</strong> entry time at peak, queue length, and voluntary post-match experience ratings from supporters who choose to respond.</p></div></div></div></div></li>
-        <li><span class="an">M6</span><div><strong>Thank supporters and invite them back</strong><p>A warm post-match message, highlights, the next home fixture, and simple multi-match options for those who want them.</p>
+        <li><span class="an">M6</span><div><strong>Extend rewards and Fan of the Round into a return invitation</strong><p>Attendance rewards and Fan of the Round already thank supporters. Extend them: highlights, the next home fixture, and simple multi-match options for those who want them.</p>
           <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Measure:</strong> repeat attendance across the season in aggregate, and take-up of multi-match options. Gratitude and a clear next invitation cost little and respect the supporter's time.</p></div></div></div></div></li>
       </ul>
@@ -1351,7 +1395,7 @@
       </div>
       <div class="panel rv">
         <div class="panel-head"><h3>How to read the gap</h3><span class="tag tag-measured">Measured</span></div>
-        <p style="color:var(--ink-2);font-size:.95rem">A 28-to-1 spread inside one league says more about <strong style="color:var(--ink)">different starting points</strong> than about devotion. Historic support, stadium capacity and location, city size, fixture mix and how long a matchday habit has had to form all sit behind a single average.</p>
+        <p style="color:var(--ink-2);font-size:.95rem">An about 12-to-1 spread inside one league says more about <strong style="color:var(--ink)">different starting points</strong> than about devotion. Historic support, stadium capacity and location, city size, fixture mix and how long a matchday habit has had to form all sit behind a single average.</p>
         <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         <div class="detail"><div class="detail-in"><div class="detail-body">
           <p>That is why this page pairs every figure with an action rather than a judgement. For a club with a large gate, the opportunity is to keep the experience excellent as demand grows. For a club with a smaller gate, the opportunity is local and patient: make the next visit easy, welcoming and worth repeating. Both are good work, and both deserve credit.</p>
@@ -1362,10 +1406,11 @@
     <div class="method rv">
       <h3>Limits, stated plainly</h3>
       <ul>
-        <li>Only five clubs have a verified published average on this page. No attendance figure is estimated for the other clubs, and no league total is quoted because published totals disagree.</li>
+        <li>2025/26 attendance is shown as a multi-source range: Al-Ahli about 23,400, Al-Riyadh 1,942, league average about 7,800, utilisation about 34%, complete totals 2.33 to 2.37 million. No single-source average is presented as settled fact.</li>
+        <li>2026/27 averages are partial-season and fixture-mix dependent (league about 7,159 so far). They are not annualised and will move as the fixture list evens out.</li>
         <li>Average attendance reflects stadium, scheduling, pricing, availability and opponent as well as support. It is not a ranking of supporters, communities or loyalty, and this page does not treat it as one.</li>
         <li>Home advantage is measured across the whole season. It shows that venue mattered in 2025/26; it does not by itself prove how much of that came from the crowd, travel, familiarity or tactics.</li>
-        <li>The actions above are personal suggestions for pilots to test and measure, not claims about any club's current practice or finances.</li>
+        <li>The actions above extend existing practice — WeBook ticketing, fan zones, attendance rewards, Fan of the Round, family sections — and are personal suggestions to test and measure, not claims about any club's finances.</li>
       </ul>
     </div>
   </section>
@@ -1463,7 +1508,7 @@
 
     <div class="finding rv">
       <span class="flab">Headline finding · Assessed + Modelled</span>
-      <blockquote>On the pitch, SPL already looks like a top-5 league: 3.01 goals per match and a 44% home-win rate sit right with the Bundesliga and Ligue 1. Off the pitch, the gap is infrastructure — every top-5 league centralises tracking, equalises club access and sells analytics to fans. SPL, publicly, does none of the three yet.</blockquote>
+      <blockquote>SPL bought the platform Europe built; it has not yet built the owned, fan-visible layer. The Stats Perform / Opta Vision deal, expanded 2 Dec 2024, puts complete tracking, event, fitness and AI predictive metrics into every club performance department. What remains is ownership: its own tracking rights, a raw-data sandbox, its own metrics, and a branded live win-probability product fans can see. SPL scores about 16/25 — level with the pack on capture, behind on the owned layer.</blockquote>
       <div class="finding-actions">
         <button class="like-btn" type="button" data-like aria-pressed="false">
           <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="heart-fill" d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.7 5c1.7 0 3.4.9 4.3 2.3C12.9 5.9 14.6 5 16.3 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>
@@ -1474,7 +1519,7 @@
 
     <div class="method rv">
       <h3>How to read this tab <span class="tag tag-estimated">Assessed</span> <span class="tag tag-modelled">Modelled</span></h3>
-      <p><strong>Part 1 — Benchmark Scorecard</strong> scores each league 1–5 on five dimensions, from its public analytics product: what fans see, what clubs receive, and who owns the system. Scores are an assessment of public evidence in Dec 2026, not an audit of private club systems — top SPL and Premier League clubs run far more in private than the league publishes.</p>
+      <p><strong>Part 1 — Benchmark Scorecard</strong> scores each league 1–5 on five dimensions, from its public analytics product: what fans see, what clubs receive, and who owns the system. Scores are an assessment of public evidence verified 13 Dec 2026, not an audit of private club systems. SPL is credited for what it has bought: Opta Vision from every fixture to every club performance department, Opta Pro Hub, the stats hub, Fantasy, Thmanyah live Opta stats and broadcast graphics.</p>
       <p><strong>Part 2 — Same Model, 6 Leagues</strong> puts all six leagues through one lens: goals, home advantage, draws and concentration. SPL figures are measured 2025/26 from this dashboard. Comparator figures are the last completed common season (2024/25) published league averages, rounded — used to compare shape, not to rank by a decimal.</p>
     </div>
 
@@ -1486,28 +1531,28 @@
         <table class="stack" id="benchScoreTable">
           <thead><tr><th>League</th><th>Data capture</th><th>Club access</th><th>Fan product</th><th>AI / Live</th><th>Commercial</th><th>Total</th><th>Verdict</th></tr></thead>
           <tbody>
+            <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#ee8707"></span>Bundesliga</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Total"><span class="bench-total">24</span></td><td data-l="Verdict"><span class="bench-verdict verdict-lead">Leader</span></td></tr>
             <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#3d195b"></span>Premier League</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Total"><span class="bench-total">23</span></td><td data-l="Verdict"><span class="bench-verdict verdict-lead">Leader</span></td></tr>
-            <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#ee8707"></span>Bundesliga</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Total"><span class="bench-total">23</span></td><td data-l="Verdict"><span class="bench-verdict verdict-lead">Leader</span></td></tr>
             <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#c60b1e"></span>La Liga</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●●●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Total"><span class="bench-total">22</span></td><td data-l="Verdict"><span class="bench-verdict verdict-lead">Most equal</span></td></tr>
-            <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#024494"></span>Serie A</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Total"><span class="bench-total">17</span></td><td data-l="Verdict"><span class="bench-verdict verdict-mid">Established</span></td></tr>
+            <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#024494"></span>Serie A</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Total"><span class="bench-total">18</span></td><td data-l="Verdict"><span class="bench-verdict verdict-mid">Established</span></td></tr>
             <tr><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#091c3e"></span>Ligue 1</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Total"><span class="bench-total">17</span></td><td data-l="Verdict"><span class="bench-verdict verdict-mid">Established</span></td></tr>
-            <tr class="zone-top"><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#006c35"></span>SPL — Roshn Saudi League</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●</span><span class="off">●●●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●</span><span class="off">●●●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●</span><span class="off">●●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●</span><span class="off">●●●●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●</span><span class="off">●●●</span></span></td><td data-l="Total"><span class="bench-total">9</span></td><td data-l="Verdict"><span class="bench-verdict verdict-gap">Gap to close</span></td></tr>
+            <tr class="zone-top"><td class="team" data-l="League"><span class="league-flag"><span class="league-dot" style="background:#006c35"></span>SPL — Roshn Saudi League</span></td><td data-l="Capture"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Access"><span class="score-dots"><span class="on">●●●●</span><span class="off">●</span></span></td><td data-l="Fan"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="AI"><span class="score-dots"><span class="on">●●●</span><span class="off">●●</span></span></td><td data-l="Commercial"><span class="score-dots"><span class="on">●●</span><span class="off">●●●</span></span></td><td data-l="Total"><span class="bench-total">16</span></td><td data-l="Verdict"><span class="bench-verdict verdict-gap">Bought platform, owned layer to build</span></td></tr>
           </tbody>
         </table>
       </div>
       <button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">Evidence behind the scores</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="detail"><div class="detail-in"><div class="detail-body">
-        <p><strong>Data capture:</strong> Top-5 leagues publish ~3.5m data points per match from optical tracking at 25 fps. SPL public data is event + table level (FBref, Sportsmole) — no public tracking feed was verified.</p>
-        <p><strong>Club access:</strong> La Liga scores 5 because Mediacoach gives all 42 clubs in the top two divisions the same tool. Premier League scores 3: central Tracab tracking is shared, but the best models stay private to rich clubs.</p>
-        <p><strong>Fan product &amp; AI:</strong> Bundesliga (AWS Match Facts) and Premier League (Oracle Live Win Probability, 100,000 in-match simulations) turn models into broadcast graphics. No public SPL equivalent was verified — which is exactly the gap this dashboard prototypes.</p>
-        <p><strong>Source for each claim:</strong> Premier League analytics and Oracle partnership — <a href="https://www.premierleague.com" target="_blank" rel="noopener">premierleague.com</a>. La Liga Mediacoach and Beyond Stats — <a href="https://www.laliga.com" target="_blank" rel="noopener">laliga.com</a>. Bundesliga Match Facts with AWS — <a href="https://www.bundesliga.com" target="_blank" rel="noopener">bundesliga.com</a>. Serie A data partnerships — <a href="https://www.legaseriea.it" target="_blank" rel="noopener">legaseriea.it</a>. Ligue 1 data and Tactical View — <a href="https://ligue1.com" target="_blank" rel="noopener">ligue1.com</a>. SPL public data layer — <a href="https://www.spl.com.sa" target="_blank" rel="noopener">spl.com.sa</a>, with match facts cross-checked on <a href="https://fbref.com/en/comps/70/2025-2026/2025-2026-Saudi-Pro-League-Stats" target="_blank" rel="noopener">FBref</a>. Each score is this project's assessment of the public product described at those sources, Dec 2026.</p>
+        <p><strong>Data capture:</strong> Top-5 leagues publish ~3.5m data points per match from optical tracking at 25 fps. SPL now captures at that level too: the Stats Perform deal, expanded 2 Dec 2024, delivers Opta Vision from every SPL fixture — complete tracking, event and fitness data, with AI predictive metrics — to every club performance department. SPL scores 4, not 5, because the tracking layer is bought, not owned.</p>
+        <p><strong>Club access:</strong> La Liga scores 5 because Mediacoach gives all 42 clubs in the top two divisions the same tool. SPL scores 4: Opta Vision and Opta Pro Hub reach every club performance department. Premier League scores 3: central Tracab tracking is shared, but the best models stay private to rich clubs. SPL's remaining access gap is a raw-data sandbox clubs and analysts can build on.</p>
+        <p><strong>Fan product &amp; AI:</strong> Bundesliga (AWS Match Facts, 24/25 overall) and Premier League (Oracle Live Win Probability, 100,000 in-match simulations) turn owned models into broadcast products. SPL has real fan surfaces — stats hub, Fantasy, Thmanyah live Opta stats, broadcast graphics — so Fan and AI score 3 each. The gap is a branded, SPL-owned live win-probability product and SPL's own metrics, not an absence of stats. Serie A scores 18/25 on the same basis; Ligue 1 stays 17/25.</p>
+        <p><strong>Source for each claim:</strong> Premier League analytics and Oracle partnership — <a href="https://www.premierleague.com" target="_blank" rel="noopener">premierleague.com</a>. La Liga Mediacoach and Beyond Stats — <a href="https://www.laliga.com" target="_blank" rel="noopener">laliga.com</a>. Bundesliga Match Facts with AWS — <a href="https://www.bundesliga.com" target="_blank" rel="noopener">bundesliga.com</a>. Serie A data partnerships — <a href="https://www.legaseriea.it" target="_blank" rel="noopener">legaseriea.it</a>. Ligue 1 data and Tactical View — <a href="https://ligue1.com" target="_blank" rel="noopener">ligue1.com</a>. SPL and Stats Perform: Opta Vision expansion announced 2 Dec 2024, verified 13 Dec 2026; SPL public layer — <a href="https://www.spl.com.sa" target="_blank" rel="noopener">spl.com.sa</a>. Each score is this project's assessment of the public product described at those sources, verified 13 Dec 2026. Bundesliga 24/25, Premier League 23/25, La Liga 22/25, Serie A 18/25, Ligue 1 17/25, SPL 16/25.</p>
       </div></div></div>
-      <p class="source-note"><strong>Basis:</strong> Public league products as described Dec 2026 — Oracle / Premier League, Mediacoach / La Liga, AWS Match Facts / Bundesliga, Stats Perform partnerships (Serie A, Ligue 1). SPL basis: public sources available to this project. Scores are this project's assessment.</p>
+      <p class="source-note"><strong>Basis:</strong> Public league products verified 13 Dec 2026 — Oracle / Premier League, Mediacoach / La Liga, AWS Match Facts / Bundesliga, Stats Perform partnerships (Serie A, Ligue 1), and Stats Perform / Opta Vision for SPL (deal expanded 2 Dec 2024). Scores are this project's assessment.</p>
     </div>
 
     <div class="panel rv">
       <div class="panel-head"><h3>Total score — the gap in one chart</h3><span class="tag tag-estimated">Assessed</span></div>
-      <p class="sub">Out of 25. The top five cluster between 17 and 23. SPL sits at 9 — not because the football is behind, but because the league layer is.</p>
+      <p class="sub">Out of 25. Bundesliga 24, Premier League 23, La Liga 22, Serie A 18, Ligue 1 17, SPL 16. SPL bought the platform Europe built; the owned, fan-visible layer is the remaining gap.</p>
       <div class="bars" id="benchScoreBars"></div>
     </div>
 
@@ -1520,7 +1565,7 @@
       <div class="card"><span class="tag tag-modelled">Broadcast model</span><h3 style="margin-top:10px">Bundesliga — Analytics as entertainment</h3><p>DFL + AWS. ~3.6m data points per match, turned first into broadcast product, second into coaching insight.</p><div class="op-model">Flagship</div><p><strong>Match Facts:</strong> xGoals (trained on 40,000 shots), Most Pressed Player, Speed Alert, Average Positions — live on screen.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Lesson for SPL:</strong> fan-first analytics is a commercial asset, not a cost. It gives broadcasters a reason to pay more and fans a reason to stay for the full 90 minutes.</p></div></div></div></div>
       <div class="card"><span class="tag tag-estimated">Partner model</span><h3 style="margin-top:10px">Serie A — Federation of specialists</h3><p>Stats Perform / Opta as official partner, Hawk-Eye tracking, StatsBomb and Wyscout (founded in Genoa) in the club ecosystem.</p><div class="op-model">Flagship</div><p><strong>Football Virtual Coach</strong> with Politecnico di Milano — AI live tactical feedback — plus the first semi-automated offside system.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Lesson for SPL:</strong> a university partnership gives credibility and R&amp;D depth without building everything in-house — a route that fits a league still building its data team.</p></div></div></div></div>
       <div class="card"><span class="tag tag-estimated">Partner model</span><h3 style="margin-top:10px">Ligue 1 — Put it in the dugout</h3><p>Stats Perform is official data + tracking partner. Pixellot AI cameras cover every stadium automatically.</p><div class="op-model">Flagship</div><p><strong>Tactical View</strong> — live tactical camera and data for every club analyst, usable live on the bench during matches.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>Lesson for SPL:</strong> the value moment is live, not Monday morning. If analysts cannot use it in the dugout, the best dataset still arrives too late to change a match.</p></div></div></div></div>
-      <div class="card" style="box-shadow:0 0 0 2px var(--accent),var(--shadow-card)"><span class="tag tag-modelled">This project</span><h3 style="margin-top:10px">SPL — Event level in public, open field ahead</h3><p>Public layer: tables, scorers and event data via FBref / Sportsmole. No verified public tracking feed, central club platform, or fan analytics product.</p><div class="op-model">Flagship today</div><p><strong>This dashboard is the prototype:</strong> Poisson prediction, 100,000 simulations, player valuation and shot-level xG — built by one analyst from public data, with classical models labelled as such.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>The opening:</strong> SPL does not need to copy five different systems. It needs one decision — centralise tracking, give every club the same platform (La Liga), and publish a fan product from day one (Bundesliga).</p></div></div></div></div>
+      <div class="card" style="box-shadow:0 0 0 2px var(--accent),var(--shadow-card)"><span class="tag tag-modelled">Bought platform</span><h3 style="margin-top:10px">SPL — Bought the platform, owned layer next</h3><p>Stats Perform / Opta Vision, expanded 2 Dec 2024: Opta Vision from every fixture to every club performance department — complete tracking, event, fitness and AI predictive metrics — plus Opta Pro Hub, stats hub, Fantasy, Thmanyah live Opta stats and broadcast graphics.</p><div class="op-model">Flagship today</div><p><strong>Opta Vision + Opta Pro Hub</strong> in every club performance department. Score: about 16/25.</p><button class="more-btn" type="button" aria-expanded="false"><span class="lbl-swap">More detail</span><svg class="chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="detail"><div class="detail-in"><div class="detail-body"><p><strong>The opening:</strong> the platform is bought. The next decision is ownership — tracking rights, a raw-data sandbox, SPL's own metrics, and a branded live win-probability product fans can see. This dashboard prototypes that fan-visible layer from public data, with classical models labelled as such.</p></div></div></div></div>
     </div>
 
     <!-- PART 2: SAME MODEL -->
@@ -1564,12 +1609,12 @@
     </div>
 
     <div class="panel rv">
-      <h3>What SPL should steal — one idea per league</h3>
-      <p class="sub">The scorecard turned into actions. Ordered by leverage, not cost.</p>
+      <h3>Own, extend, measure — the next layer</h3>
+      <p class="sub">Not build from zero: the Stats Perform platform already exists. These actions own it, extend it to fans, and measure whether it works.</p>
       <ul class="actions-list">
-        <li><span class="an">B1</span><div><strong>From La Liga: one platform, every club</strong><p>Build or buy a single Mediacoach-style platform and give all 18 SPL clubs identical access. It lifts the floor of the whole league at once — and it is the fastest way to close the access score from 2 to 5.</p></div></li>
-        <li><span class="an">B2</span><div><strong>From the Bundesliga: sell analytics to fans</strong><p>Launch a Match Facts-style broadcast layer: live win probability (this dashboard already runs 100,000 simulations), xG and pressing data on screen. It turns analytics from a cost into broadcast value.</p></div></li>
-        <li><span class="an">B3</span><div><strong>From the Premier League: centralise tracking once</strong><p>One league-wide tracking contract (25 fps, every stadium) that every club and broadcaster builds on. Without this layer, B1 and B2 have nothing to run on.</p></div></li>
+        <li><span class="an">B1</span><div><strong>Own: tracking rights and a raw-data sandbox</strong><p>Opta Vision already reaches every club. Own the next layer: secure long-term ownership or control of the tracking data, and open a governed raw-data sandbox — La Liga's Databricks model — so clubs and analysts build SPL's own metrics on SPL data.</p></div></li>
+        <li><span class="an">B2</span><div><strong>Extend: a branded live win-probability product</strong><p>Stats hub, Fantasy, Thmanyah live Opta stats and broadcast graphics already exist. Extend them with one branded, SPL-owned live win-probability product — Bundesliga Match Facts and Premier League Live Win Probability are the reference — built on SPL's own metrics.</p></div></li>
+        <li><span class="an">B3</span><div><strong>Measure: prove club and fan value, publish it</strong><p>Measure what the platform changes: club performance-department usage, fan engagement with live stats and Fantasy, broadcast retention. Publish the scorecard annually against the same rubric, so 16/25 becomes a tracked programme, not a one-off judgement.</p></div></li>
       </ul>
       <div class="action-row" style="margin:16px 0 0">
         <button class="btn btn-ghost btn-sm" type="button" data-dl="bench">
@@ -1588,11 +1633,14 @@
       <div>
         <h3>Sources</h3>
         <ul>
-          <li>FBref, 2025-2026 Saudi Pro League Stats: final table, home and away splits, player goals and assists, attendance averages. Read 13 Dec 2026. <a href="https://fbref.com/en/comps/70/2025-2026/2025-2026-Saudi-Pro-League-Stats">fbref.com</a></li>
+          <li>FBref, 2025-2026 Saudi Pro League Stats: final table, home and away splits, player goals and assists. Read 13 Dec 2026. <a href="https://fbref.com/en/comps/70/2025-2026/2025-2026-Saudi-Pro-League-Stats">fbref.com</a></li>
           <li>Wikipedia, 2025-26 Saudi Pro League table template, and Sportsmole 2025-26 table: cross-checks.</li>
-          <li>Sportsmole, crawled 13 Dec 2026: 2026/27 snapshot, 394 goals in 133 matches as of 12 Dec 2026.</li>
+          <li>2026/27 reality check verified 13 Dec 2026: 133 matches, 394 goals; Al-Hilal 37 points in 14, Al-Nassr 37 in 15, Al-Qadsiah 34, Al-Ahli 31, Al-Diriyah 10th on 17, Al-Faisaly 13th on 14, Abha bottom on 5, winless. Toney 18/19 goals and Ronaldo 10/11 goals are disputed totals, flagged as such.</li>
+          <li>Attendance: multi-source range (Wikipedia, Transfermarkt, Bain-based reporting), verified 13 Dec 2026 — 2025/26 Al-Ahli about 23,400, Al-Riyadh 1,942, league average about 7,800, utilisation about 34%, totals 2.33–2.37 million; 2026/27 so far league about 7,159, fixture-mix caveat, not annualised.</li>
+          <li>Benchmark: Stats Perform / Opta Vision expansion, 2 Dec 2024, verified 13 Dec 2026; league products verified 13 Dec 2026. Scores: Bundesliga 24/25, Premier League 23/25, La Liga 22/25, Serie A 18/25, Ligue 1 17/25, SPL 16/25.</li>
+          <li>Calendar: AFC Asian Cup postponed to 23 Dec 2027–21 Jan 2028, verified 13 Dec 2026. No winter-break assumption for 2026/27.</li>
           <li>Statfinch (statfinch.com), Saudi Pro League 2025/26 team season totals: shot-level xG and xGA for all 18 teams, read 13 Dec 2026. Cross-checked against Statz.ai, Saudi Pro League xG Table 2025/2026, read 13 Dec 2026. Provider xG figures differ in decimals; this dashboard uses Statfinch consistently.</li>
-          <li>Wikipedia, 2026-27 Saudi Pro League: promoted clubs Abha, Al-Faisaly and Al-Diriyah and their promotion dates, verified 13 Dec 2026.</li>
+          <li>Promoted clubs Abha, Al-Faisaly and Al-Diriyah are certain, promoted May 2026; exact dates conflict across sources. Verified 13 Dec 2026.</li>
         </ul>
       </div>
       <div>
@@ -1609,12 +1657,12 @@
     <div class="legal-block">
       <h3>Disclaimer and data use — applies to every tab of this dashboard</h3>
       <p>Independent personal portfolio project by Abdulrahman Abusamra. Not affiliated with, sponsored by, or endorsed by the Roshn Saudi League, the Saudi Pro League, SAFF, any club, FBref, Sports Reference, Wikipedia, Sportsmole, Statfinch, Statz.ai, Stats Perform, Oracle or AWS. League and club names and any trademarks belong to their owners and are used only to identify the subject matter. Predictions and player scores are model outputs for analysis only, are not guaranteed to be accurate, and are not betting advice and must not be used for betting. Views are the author's own.</p>
-      <p><strong>Data use:</strong> Match facts are attributed to FBref with cross-checks to Wikipedia and Sportsmole. Shot-level xG is attributed to Statfinch, cross-checked against Statz.ai. No Opta, Stats Perform or StatsBomb data is presented. Underlying data is used for a non-commercial portfolio analysis and is <strong>not redistributed</strong>: every downloadable CSV on this dashboard contains only model outputs generated by this project. No permission from Sports Reference has been verified.</p>
+      <p><strong>Data use:</strong> Match facts are attributed to FBref with cross-checks to Wikipedia and Sportsmole. Shot-level xG is attributed to Statfinch, cross-checked against Statz.ai. No Opta, Stats Perform or StatsBomb data is reproduced; the Opta Vision deal is discussed as a benchmark fact only. Underlying data is used for a non-commercial portfolio analysis and is <strong>not redistributed</strong>: every downloadable CSV on this dashboard contains only model outputs generated by this project. No permission from Sports Reference has been verified.</p>
       <p><strong>Photographs:</strong> stadium, city, player and supporter photographs are shown small, credited on each image, for identification in this independent project. Rights remain with the respective photographers and owners; no affiliation or endorsement is implied.</p>
       <p><strong>Club crests:</strong> the badges next to club names are the clubs' real crests, sourced from Wikimedia Commons / Wikipedia club pages on 13 Dec 2026 and shown small to identify each club only. They are trademarks of their respective clubs; no affiliation or endorsement is implied by their use.</p>
       <p><strong>Probabilities, not odds:</strong> every percentage produced by the models on this dashboard is a modelled probability for analysis. This dashboard contains no betting, no bookmaker and no betting advice.</p>
     </div>
-    <p>Built by Abdulrahman Abusamra, PMP, Riyadh, December 2026, as an independent portfolio analysis project. <a href="https://www.linkedin.com/in/abdulrahman-abusamra2000" target="_blank" rel="noopener">LinkedIn</a>. Measured data is dated 13 Dec 2026 and does not update. Modelled, estimated and illustrative content is labelled on every page. Top-scorer note: Ivan Toney's 2025/26 total is 32 goals on FBref; one other source lists 31. No attendance league total is quoted because published totals disagree by roughly four times.</p>
+    <p>Built by Abdulrahman Abusamra, PMP, Riyadh, December 2026, as an independent portfolio analysis project. <a href="https://www.linkedin.com/in/abdulrahman-abusamra2000" target="_blank" rel="noopener">LinkedIn</a>. Measured data is dated 13 Dec 2026 and does not update. Modelled, estimated and illustrative content is labelled on every page. Top-scorer notes: Ivan Toney's 2025/26 total is 32 goals on FBref (one source lists 31); in 2026/27 Toney is on 18 or 19 and Ronaldo on 10 or 11, both disputed. Attendance is a multi-source range: 2025/26 totals 2.33–2.37 million, league average about 7,800.</p>
   </div>
 </footer>
 
@@ -1688,18 +1736,18 @@ var SIM27=[
 ["Al-Hazem",0.0,0.0,14.3,36.2],["Al-Kholood",0.0,0.0,18.5,35.1],["Al-Riyadh",0.0,0.0,37.6,31.3],
 ["Abha",0.0,0.0,55.4,28.6],["Al-Faisaly",0.0,0.0,70.3,26.2],["Al-Diriyah",0.0,0.0,82.1,23.9]];
 var PLAYERS=[
-["Ivan Toney","Al-Ahli","FW",30,32,7,70.0,"#1 on corrected index; elite finisher, 32 goals, 7 assists"],
-["Julián Quiñones","Al-Qadsiah","FW",29,33,4,69.8,"Highest goals; 33 goals, 4 assists, 39.8% of Al-Qadsiah's goals"],
-["João Félix","Al-Nassr","FW",26,20,13,59.5,"Best creator; 13 assists at age 26"],
-["Roger Martínez","Al-Taawoun","FW",31,23,2,44.6,"23 goals, 2 assists for Al-Taawoun at age 31"],
-["Cristiano Ronaldo","Al-Nassr","FW",41,28,2,36.0,"Elite output, age-adjusted down in the model"],
-["Georginio Wijnaldum","Al-Ettifaq","MF",35,16,6,32.4,"16 goals, 6 assists at age 35"],
-["Marcos Leonardo","Al-Hilal","FW",23,13,1,27.5,"Young output; 13 goals, 1 assist at age 23"],
-["Karim Benzema","Free agent","FW",38,17,2,25.9,"Free agent as of 13 Dec 2026; 2025/26 split in detail"],
-["Sergej Milinković-Savić","Al-Hilal","MF",31,8,7,24.1,"Model estimate only — not a market price"],
-["Mourad Batna","Al-Fateh","FW",35,9,8,23.7,"Model estimate only — not a market price"],
-["Moussa Diaby","Al-Ittihad","FW",26,4,7,18.5,"4 goals, 7 assists"],
-["Galeno","Al-Ahli","FW",28,1,7,12.5,"Model estimate only — not a market price"]];
+["Ivan Toney","Al-Ahli","FW",30,32,7,70.0,"#1 on corrected index; elite finisher, 32 goals, 7 assists in 2025/26. Current season: 18/19 goals, total disputed","Al-Ahli"],
+["Julián Quiñones","Al-Qadsiah","FW",29,33,4,69.8,"Highest goals; 33 goals, 4 assists, 39.8% of Al-Qadsiah's goals","Al-Qadsiah"],
+["João Félix","Al-Nassr","FW",26,20,13,59.5,"Best creator; 13 assists at age 26","Al-Nassr"],
+["Roger Martínez","Al-Taawoun","FW",31,23,2,44.6,"23 goals, 2 assists for Al-Taawoun in 2025/26 at age 31; now at Al-Shabab","Al-Shabab"],
+["Cristiano Ronaldo","Al-Nassr","FW",41,28,2,36.0,"Elite output, age-adjusted down in the model. Current season: 10/11 goals, total disputed","Al-Nassr"],
+["Georginio Wijnaldum","Al-Ettifaq","MF",35,16,6,32.4,"16 goals, 6 assists for Al-Ettifaq in 2025/26 at age 35; now at Al-Ittihad","Al-Ittihad"],
+["Marcos Leonardo","Al-Hilal","FW",23,13,1,27.5,"Young output; 13 goals, 1 assist for Al-Hilal in 2025/26 at age 23; now at Ajax","Ajax"],
+["Karim Benzema","Al-Ittihad / Al-Hilal","FW",38,17,2,25.9,"Free agent as of 13 Dec 2026; 2025/26 split in detail","Free agent"],
+["Sergej Milinković-Savić","Al-Hilal","MF",31,8,7,24.1,"Model estimate only — not a market price","Al-Hilal"],
+["Mourad Batna","Al-Fateh","FW",35,9,8,23.7,"Model estimate only — not a market price","Al-Fateh"],
+["Moussa Diaby","Al-Ittihad","FW",26,4,7,18.5,"4 goals, 7 assists for Al-Ittihad in 2025/26; now at Bayer Leverkusen","Bayer Leverkusen"],
+["Galeno","Al-Ahli","FW",28,1,7,12.5,"Model estimate only — not a market price","Al-Ahli"]];
 /* Attack and defence rates: measured goals scored/conceded per match, 2025/26. These drive the Poisson engine. They are NOT xG. */
 var RATES=[
 ["Al-Nassr",2.68,0.82],["Al-Hilal",2.50,0.79],["Al-Ahli",2.09,0.74],
@@ -1718,7 +1766,7 @@ var XGREAL=[
 ["Al-Fayha",41,36.12,54,47.38,38,39.65],["Al-Fateh",41,50.35,55,55.38,37,43.95],["Al-Khaleej",54,50.77,62,48.53,37,46.96],
 ["Al-Shabab",44,51.92,57,54.63,35,45.00],["Al-Kholood",39,39.18,61,54.36,33,37.90],["Al-Riyadh",35,43.55,63,61.75,30,35.94],
 ["Damac",32,30.45,55,51.72,29,34.53],["Al-Okhdood",27,28.53,70,67.76,20,25.46],["Al-Najma",32,27.22,76,68.94,16,21.19]];
-var ATT=[["Al-Ahli",25054],["Al-Nassr",23396],["Al-Ittihad",21376],["Al-Hilal",17976],["Al-Riyadh",891]];
+var ATT=[["Al-Ittihad",20078],["Al-Nassr",17755],["Al-Hilal",17345],["Al-Ahli",12833],["Al-Riyadh",4700]]; /* 2026/27 so far, partial season, fixture-mix caveat, verified 13 Dec 2026 */
 var LEAGUE_AVG=921/612, HOME_F=1.12, AWAY_F=0.89;
 /* Club crests: the clubs' real badges, sourced from Wikimedia Commons / Wikipedia club pages, shown small for identification only. Trademarks belong to their owners. */
 var CRESTC={"Al-Nassr":"al-nassr","Al-Hilal":"al-hilal","Al-Ahli":"al-ahli","Al-Qadsiah":"al-qadsiah","Al-Ittihad":"al-ittihad","Al-Taawoun":"al-taawoun","Al-Ettifaq":"al-ettifaq","Neom":"neom","Al-Hazem":"al-hazem","Al-Fayha":"al-fayha","Al-Fateh":"al-fateh","Al-Khaleej":"al-khaleej","Al-Shabab":"al-shabab","Al-Kholood":"al-kholood","Al-Riyadh":"al-riyadh","Damac":"damac","Al-Okhdood":"al-okhdood","Al-Najma":"al-najma","Abha":"abha","Al-Faisaly":"al-faisaly","Al-Diriyah":"al-diriyah"};
@@ -1764,10 +1812,11 @@ function buildTables(){
   var pb=$("playerTable").querySelector("tbody");
   pb.innerHTML=PLAYERS.map(function(p,i){
     var raw=2*p[4]+1.5*p[5],af=ageFactor(p[3]);
-    var searchExtra=p[0]==="Karim Benzema"?" al-ittihad al-hilal free agent":"";
-    var clubCell=p[0]==="Karim Benzema"?'Free agent <span style="color:var(--muted);font-size:.82rem">(current status, 13 Dec 2026)</span>':crestHTML(p[1])+p[1];
+    var current=p[8]||p[1];
+    var searchExtra=" "+current.toLowerCase();
+    var clubCell=current===p[1]?(crestHTML(current)+current):(crestHTML(current)+current+' <span style="color:var(--muted);font-size:.82rem">(2025/26: '+p[1]+')</span>');
     var main='<tr class="clickable" data-search="'+(p[0]+" "+p[1]+searchExtra).toLowerCase()+'" data-player="'+i+'" tabindex="0" aria-expanded="false" title="Press for detail"><td class="team" data-l="Player">'+p[0]+'</td><td class="plain" data-l="Club">'+clubCell+'</td><td data-l="Pos">'+p[2]+'</td><td data-l="Age">'+p[3]+'</td><td data-l="Goals">'+p[4]+'</td><td data-l="Assists">'+p[5]+'</td><td data-l="G+A">'+(p[4]+p[5])+'</td><td data-l="Score"><strong>'+p[6].toFixed(1)+'</strong></td><td class="plain" data-l="Reading">'+p[7]+'</td></tr>';
-    var benzemaNote=p[0]==="Karim Benzema"?'<br><strong>Current status:</strong> Free agent as of 13 Dec 2026. Al-Hilal terminated his contract by mutual consent on 31 Aug 2026. No new club announced, no retirement announced, remains a Saudi Pro League ambassador until 2030.<br><strong>2025/26 season record (split):</strong> Al-Ittihad — 14 apps, 8 goals, 0 assists; then Al-Hilal from 2 Feb 2026 — 10 apps, 9 goals, 2 assists. Total 17 goals, 2 assists.':"";
+    var benzemaNote=p[0]==="Karim Benzema"?'<br><strong>Current status:</strong> Free agent as of 13 Dec 2026. Al-Hilal terminated his contract by mutual consent on 31 Aug 2026. No new club announced, no retirement announced, remains a Saudi Pro League ambassador until 2030.<br><strong>2025/26 season record (split):</strong> Al-Ittihad — 14 apps, 8 goals, 0 assists; then Al-Hilal from 2 Feb 2026 — 10 apps, 9 goals, 2 assists. Total 17 goals, 2 assists.':(current!==p[1]?'<br><strong>Current club (13 Dec 2026):</strong> '+current+'. <strong>2025/26 season record:</strong> '+p[1]+'.':"");
     var det='<tr class="detail-row" data-detail="'+i+'" hidden><td colspan="9"><strong>How the score is built:</strong> (2 × '+p[4]+' goals + 1.5 × '+p[5]+' assists) = '+raw.toFixed(1)+' raw, × age factor '+af.toFixed(2)+' at age '+p[3]+' = <strong>'+p[6].toFixed(1)+'</strong>. Goal contributions: '+(p[4]+p[5])+'. Reading: '+p[7]+'.'+benzemaNote+'</td></tr>';
     return main+det;
   }).join("");
@@ -1923,7 +1972,7 @@ function updateMatchup(){
   ["pcHome","pcDraw","pcAway"].forEach(function(id){$(id).classList.remove("win")});
   var winId=r.hw>=r.dr&&r.hw>=r.aw?"pcHome":(r.aw>=r.dr?"pcAway":"pcDraw");
   $(winId).classList.add("win");
-  $("scoreLine").innerHTML="Model expected goals (from attack/defence rates, not shot-level xG): <strong>"+h+" "+r.lh.toFixed(2)+" — "+r.la.toFixed(2)+" "+a+"</strong>. Most likely scoreline: <strong>"+r.bs+"</strong> ("+r.bp.toFixed(1)+"% of simulated scorelines).";
+  $("scoreLine").innerHTML="2025/26 rates only — model expected goals (from attack/defence rates, not shot-level xG): <strong>"+h+" "+r.lh.toFixed(2)+" — "+r.la.toFixed(2)+" "+a+"</strong>. Most likely scoreline: <strong>"+r.bs+"</strong> ("+r.bp.toFixed(1)+"% of simulated scorelines).";
 }
 
 /* ---------------- 26/27 live runner: the same model, 100,000 seasons, on-device ---------------- */
@@ -2048,10 +2097,12 @@ $("stopSim27").addEventListener("click",function(){finishRun27(false)});
 
 /* ---------------- fan, attendance and matchday: pressable figures ---------------- */
 var ATT_STAT_DETAIL={
-  top:"<strong>Al-Ahli, 25,054 per home match</strong> — the highest of the five published averages. Over 17 home matches that average implies roughly 425,900 home attendances across the season (average × 17, shown for scale).",
-  low:"<strong>Al-Riyadh, 891 per home match</strong> — the lowest of the five published averages, in a city shared with two very large clubs. Over 17 home matches that average implies roughly 15,100 home attendances (average × 17, shown for scale). The opportunity here is local: make the next visit easy and welcoming.",
-  gap:"<strong>25,054 ÷ 891 = 28.1.</strong> The highest published average is about twenty-eight times the lowest, a difference of 24,163 people per home match. Different stadiums, histories and starting points sit behind that spread, so it is best read as room to grow, club by club.",
-  home:"<strong>Home teams took 475 of 848 points (56%)</strong> and won 135 of 306 matches (44%). A welcoming, well-attended home ground is part of a club's sporting environment as well as its community life."
+  top:"<strong>Al-Ahli, about 23,400 per home match in 2025/26</strong> — the highest average on a multi-source view (Wikipedia, Transfermarkt, Bain-based reporting). A range, not a single-source point estimate.",
+  low:"<strong>Al-Riyadh, 1,942 per home match in 2025/26</strong> — the lowest multi-source average, in a city shared with two very large clubs. So far in 2026/27 Al-Riyadh average 4,700, with fixture mix still uneven. The opportunity here is local: make the next visit easy and welcoming.",
+  gap:"<strong>About 23,400 ÷ 1,942 ≈ 12.</strong> The highest 2025/26 average is about twelve times the lowest. Different stadiums, histories and starting points sit behind that spread, so it is best read as room to grow, club by club.",
+  league:"<strong>League average about 7,800 in 2025/26</strong>, with complete season totals clustering at 2.33 to 2.37 million. So far in 2026/27 the average is about 7,159 — partial season, uneven fixture mix, not annualised.",
+  util:"<strong>Utilisation about 34% in 2025/26.</strong> Roughly one seat in three filled across the league. That is the structural matchday opportunity: right-sized sections, family welcome and repeat attendance, measured club by club.",
+  home:"<strong>Home teams took 475 of 848 points (56%)</strong> and won 135 of 306 matches (44%) in 2025/26. A welcoming, well-attended home ground is part of a club's sporting environment as well as its community life."
 };
 function showAttStat(key){
   var el=$("attStatDetail"); if(!el)return;
@@ -2072,17 +2123,17 @@ function buildAttExplorer(){
   var top=ATT[0][1];
   function show(i){
     var name=ATT[i][0],avg=ATT[i][1];
-    var share=(avg/top*100),season=avg*17;
+    var share=(avg/top*100);
     var context=i===0
-      ? "The highest published average in 2025/26. The matchday task at this scale is keeping entry, comfort and atmosphere excellent as demand grows."
+      ? "The highest average so far in 2026/27. Fixture mix shapes early averages, so read this as so-far, not settled. The task at this scale is keeping entry, comfort and atmosphere excellent."
       : name==="Al-Riyadh"
-        ? "A smaller published gate in a city with two very large neighbours. Local roots, family welcome and an easy journey are the natural growth levers."
-        : "One of the league's largest published gates. The opportunity is to protect the experience supporters already value, and to help first-time visitors become regulars.";
-    out.innerHTML='<span class="big">'+fmtInt(avg)+'</span><span class="cap">Average home attendance · '+name+'</span>'
+        ? "4,700 so far in 2026/27, up from a 1,942 multi-source average across 2025/26, in a city with two very large neighbours. Local roots, family welcome and an easy journey are the natural growth levers."
+        : "One of the league's largest gates so far in 2026/27, fixture mix permitting. The opportunity is to protect the experience supporters already value, and to help first-time visitors become regulars.";
+    out.innerHTML='<span class="big">'+fmtInt(avg)+'</span><span class="cap">Average home attendance so far, 2026/27 · '+name+'</span>'
       +'<div class="att-rows">'
-      +'<div><span>Share of highest published gate</span><span>'+share.toFixed(1)+'%</span></div>'
-      +'<div><span>Distance to highest average</span><span>'+(i===0?"—":fmtInt(top-avg)+" per match")+'</span></div>'
-      +'<div><span>Implied season scale (× 17 home)</span><span>≈ '+fmtInt(season)+'</span></div>'
+      +'<div><span>Share of highest gate so far</span><span>'+share.toFixed(1)+'%</span></div>'
+      +'<div><span>Distance to highest so far</span><span>'+(i===0?"—":fmtInt(top-avg)+" per match")+'</span></div>'
+      +'<div><span>Vs league average so far (7,159)</span><span>'+Math.round(avg/7159*100)+'%</span></div>'
       +'</div><p class="att-note">'+context+'</p>';
     out.classList.remove("swap-in"); void out.offsetWidth; out.classList.add("swap-in");
     wrap.querySelectorAll(".att-club").forEach(function(b,j){
@@ -2110,9 +2161,9 @@ function renderPage(page){
     if(page==="prediction"){bars($("titleBars"),SIM.slice(0,4).map(function(r){return[r[0],r[1]]}),46.7,fmtPct,"",SERIES);calibChart()}
     if(page==="forecast"){bars($("titleBars27"),SIM27.slice(0,4).map(function(r){return[r[0],r[1]]}),45.1,fmtPct,"",SERIES);buildLiveBars27()}
     if(page==="players"){bars($("playerBars"),PLAYERS.slice(0,8).map(function(p){return[p[0].split(" ").slice(-1)[0],p[6]]}),70.0,function(v){return v.toFixed(1)},"gold");playerScatter()}
-    if(page==="matchday"){bars($("attBars"),ATT,25054,fmtInt,"navy");buildAttExplorer()}
+    if(page==="matchday"){bars($("attBars"),ATT,20078,fmtInt,"navy");buildAttExplorer()}
     if(page==="benchmark"){
-      bars($("benchScoreBars"),[["Premier League",23],["Bundesliga",23],["La Liga",22],["Serie A",17],["Ligue 1",17],["SPL",9]],25,fmtInt,"",SERIES);
+      bars($("benchScoreBars"),[["Bundesliga",24],["Premier League",23],["La Liga",22],["Serie A",18],["Ligue 1",17],["SPL",16]],25,fmtInt,"",SERIES);
       bars($("benchGoalsBars"),[["Bundesliga",3.14],["SPL",3.01],["Ligue 1",2.99],["Premier League",2.93],["La Liga",2.62],["Serie A",2.57]],3.14,fmt2,"accent");
       benchHomeChart();
     }
@@ -2237,8 +2288,8 @@ document.querySelectorAll("[data-dl]").forEach(function(btn){
     if(kind==="sim")downloadCSV("prediction_engine_simulation.csv","team,title_pct,top4_pct,relegated_pct,mean_points,simulations,model\n"+SIM.map(function(r){return r.slice(0,5).join(",")+",10000,Poisson attack/defence rates 2025/26 (this project)"}).join("\n")+"\n","Simulation model-output CSV downloaded");
     if(kind==="sim27"){var basis={"Abha":"Promoted champions: attack 0.93 defence 1.88 (replacement level +5%)","Al-Faisaly":"Promoted runners-up: attack 0.89 defence 1.97 (replacement level)","Al-Diriyah":"Promoted play-off winners: attack 0.85 defence 2.07 (replacement level -5%)"};
       downloadCSV("prediction_2627_simulation.csv","team,title_pct,top4_pct,relegated_pct,mean_points,simulations,run_type,rate_basis\n"+SIM27.map(function(r){return r.join(",")+",100000,Pre-season-strength simulation (not conditioned on banked points),"+(basis[r[0]]||"2025/26 measured attack/defence rates scaled 0.984")}).join("\n")+"\n","2026/27 simulation model-output CSV downloaded");}
-    if(kind==="players")downloadCSV("player_valuation_model.csv","player,model_score,age_factor,model\n"+PLAYERS.map(function(pl){return pl[0]+","+pl[6].toFixed(1)+","+ageFactor(pl[3]).toFixed(2)+",Output index (2 x goals + 1.5 x assists) x age factor (this project)"}).join("\n")+"\n","Player model-scores CSV downloaded");
-    if(kind==="bench")downloadCSV("benchmark_6_leagues.csv","league,capture,access,fan,ai,commercial,total,goals_per_match,home_win_pct,draw_pct,away_win_pct,home_pts_share\nPremier League,5,3,5,5,5,23,2.93,41,24,35,54\nBundesliga,5,4,5,5,4,23,3.14,43,24,33,56\nLa Liga,5,5,4,4,4,22,2.62,44,26,30,57\nSerie A,4,3,3,4,3,17,2.57,40,27,33,53\nLigue 1,4,4,3,3,3,17,2.99,44,23,33,56\nSPL,2,2,2,1,2,9,3.01,44.1,22.9,33.0,56\n","Benchmark CSV downloaded");
+    if(kind==="players")downloadCSV("player_valuation_model.csv","player,current_club_13_dec_2026,season_club_2025_26,model_score,age_factor,model\n"+PLAYERS.map(function(pl){return pl[0]+","+(pl[8]||pl[1])+","+pl[1]+","+pl[6].toFixed(1)+","+ageFactor(pl[3]).toFixed(2)+",Output index (2 x goals + 1.5 x assists) x age factor (this project)"}).join("\n")+"\n","Player model-scores CSV downloaded");
+    if(kind==="bench")downloadCSV("benchmark_6_leagues.csv","league,capture,access,fan,ai,commercial,total,goals_per_match,home_win_pct,draw_pct,away_win_pct,home_pts_share\nBundesliga,5,4,5,5,5,24,3.14,43,24,33,56\nPremier League,5,3,5,5,5,23,2.93,41,24,35,54\nLa Liga,5,5,4,4,4,22,2.62,44,26,30,57\nSerie A,4,3,4,4,3,18,2.57,40,27,33,53\nLigue 1,4,4,3,3,3,17,2.99,44,23,33,56\nSPL,4,4,3,3,2,16,3.01,44.1,22.9,33.0,56\n","Benchmark CSV downloaded");
   });
 });
 
@@ -2284,7 +2335,7 @@ var SHEETS={
     rows:[["Champions","Al-Nassr · 86 pts"],["Runners-up","Al-Hilal · 84 pts"],["Relegated","Damac · Al-Okhdood · Al-Najma"],["Biggest gap","4th to 5th · 22 pts"]]},
   sims:{tag:'<span class="tag tag-modelled">Modelled</span>',title:"110,000 simulated seasons",
     body:"<p>Two Monte Carlo runs drive this dashboard. The 2025/26 engine simulated that season <strong>10,000 times</strong>. The 2026/27 pre-season-strength simulation, on its own tab, simulated the current season's field from pre-season strengths <strong>100,000 times</strong> — it does not condition on points already banked. Each simulation plays out all 306 fixtures with goals drawn from a Poisson model built on measured attack and defence rates; counting the outcomes gives each club's title, top-four and relegation probability. <strong>These are calibration checks on the rates behind them, not forecasts tested on new data.</strong></p>",
-    rows:[["2025/26 title favourite","Al-Nassr · 46.7%"],["2026/27 simulation favourite","Al-Nassr · 45.1%"],["Title winners found","4 clubs only, both runs"],["Abha (promoted, champions)","Relegated · 55.4%"],["Al-Faisaly (promoted, runners-up)","Relegated · 70.3%"],["Al-Diriyah (promoted, play-off)","Relegated · 82.1%"]]}
+    rows:[["2025/26 title favourite","Al-Nassr · 46.7%"],["2026/27 counterfactual favourite","Al-Nassr · 45.1% (not today's forecast)"],["Reality 13 Dec 2026","Al-Hilal 37 in 14 · Al-Nassr 37 in 15"],["Al-Diriyah today","10th · 17 pts"],["Al-Faisaly today","13th · 14 pts"],["Abha today","Bottom · 5 pts, winless"]]}
 };
 var sheet=$("sheet"),backdrop=$("sheetBackdrop"),lastFocus=null;
 function openSheet(key){
