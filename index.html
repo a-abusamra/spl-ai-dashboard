@@ -5287,9 +5287,13 @@ html.reveal-ready .reveal:not(.in){opacity:.45;transform:translateY(12px)}
   var sourceLi=footer.querySelector(".foot-grid li");
   var builtP=footer.querySelector(".wrap>p");
   var bgCredit=footer.querySelector(".bg-credit");
-  var sourceEN=sourceLi?sourceLi.innerHTML:"";
-  var builtEN=builtP?builtP.innerHTML:"";
-  var bgEN=bgCredit?bgCredit.innerHTML:"";
+  /* English strings are written out here, never read back from the DOM:
+     if the page loads in saved Arabic, the live footer is already Arabic
+     when this script runs, so capturing it would restore Arabic text in
+     English mode. */
+  var sourceEN='FBref, 2025-2026 Saudi Pro League Stats: final table, home and away splits, player goals and assists. Read 13 Dec 2026. <a href="https://fbref.com/en/comps/70/2025-2026/2025-2026-Saudi-Pro-League-Stats">fbref.com</a>';
+  var builtEN='Built by Abdulrahman Abusamra, PMP, Riyadh, December 2026, as an independent portfolio analysis project. <a href="https://www.linkedin.com/in/abdulrahman-abusamra2000" target="_blank" rel="noopener">LinkedIn</a>. Measured data is dated 13 Dec 2026 and does not update. Modelled, estimated and illustrative content is labelled on every page. Top-scorer notes: Ivan Toney\'s 2025/26 total is 32 goals on FBref (one source lists 31); in 2026/27 Toney is on 18 or 19 and Ronaldo on 10 or 11, both disputed. Attendance is a multi-source range: 2025/26 totals 2.33–2.37 million, league average about 7,800.';
+  var bgEN='SPL logo shown faded and vivid as the background watermark, for identification. The logo and all trademarks belong to their respective owners. This independent project is not affiliated with or endorsed by the league.';
   function syncFooter(){
     var ar=document.documentElement.lang==="ar";
     if(sourceLi){
@@ -5505,6 +5509,17 @@ html[lang="ar"] .hl-mode-badge{font-weight:700}
   #healthLive .hl-det{background:#f2f6f2;color:#24382d}
   .lh-pillar{background:#ffffff;color:#10231a}
 }
+/* Small source and caption text on pale green: darker for clear contrast.
+   Colour only, no layout change. */
+.panel .sub,.source-note,.chip-names,.hl-base,.hl-owner,.hl-scale,
+footer p,footer li,.photo-credit,.hero-credit,.bg-credit,
+.kpi .lab,.snap-stat .l,.prob-cell .t,.matchup-controls label,
+.att-readout .cap,.vb-cap small,
+.visual-banner .vb-cap small,.visual-banner.mahrez-banner .vb-cap small,
+.visual-banner.mahrez-banner .photo-credit,
+#healthLive .hl-scale,#healthLive .hl-owner,#healthLive .hl-base,
+#healthLive .hl-saudi-actions span,#healthLive .hl-val small,
+#healthLive .hl-score small,#healthLive .hl-saudi-score small{color:#1a2f24}
 </style>
 </body>
 </html>
