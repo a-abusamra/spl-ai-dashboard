@@ -5371,6 +5371,78 @@ td.team{padding-top:12px;padding-bottom:12px}
 html[lang="ar"] .vs{font-family:var(--font-ar)}
 html[lang="ar"] .vb-cap small{font-family:var(--font-ar);font-weight:500;line-height:1.8}
 html[lang="ar"] .method h3{font-family:var(--font-ar);font-weight:700;letter-spacing:0;line-height:1.5}
+/* Arabic tofu sweep: every element that can hold Arabic text uses the Arabic
+   stack in Arabic mode, including the Benchmark stat date (.ek-num, number
+   face) and scorecard verdict pills (.bench-verdict, table face), stat
+   numbers, pills, tags, badges, buttons, table cells and chart labels.
+   The universal rule is the guarantee for generated content too. */
+html[lang="ar"] .exec-kpi .ek-num,html[lang="ar"] .bench-verdict,
+html[lang="ar"] .hl-tag,html[lang="ar"] .lh-status,html[lang="ar"] .hl-mode-badge,
+html[lang="ar"] .hl-pill,html[lang="ar"] td,html[lang="ar"] th,html[lang="ar"] svg text,
+html[lang="ar"] button,html[lang="ar"] select,html[lang="ar"] input,html[lang="ar"] summary{
+  font-family:var(--font-ar);letter-spacing:0;text-transform:none}
+html[lang="ar"] body,html[lang="ar"] body *,html[lang="ar"] body *::before,html[lang="ar"] body *::after{
+  font-family:var(--font-ar)!important;letter-spacing:0!important}
+/* Loaded IBM Plex Sans Arabic weights are 400/500/600/700 only: map the
+   display weights (750/800) to 700 and the in-between weights (650/450)
+   to 600/500 in Arabic mode, so no Arabic glyph needs an unloaded face. */
+html[lang="ar"] h1,html[lang="ar"] .page-head h2,html[lang="ar"] .bench-total,
+html[lang="ar"] .steal-num,html[lang="ar"] .card h3,html[lang="ar"] .panel>h3,
+html[lang="ar"] .panel-head h3,html[lang="ar"] .sheet h3,html[lang="ar"] .vb-cap,
+html[lang="ar"] .author-block .a-name,html[lang="ar"] .exec h3.exec-head,
+html[lang="ar"] .lh-pillar summary,html[lang="ar"] footer h3{font-weight:700}
+html[lang="ar"] .lede strong,html[lang="ar"] .kpi .tap,html[lang="ar"] .finding .flab,
+html[lang="ar"] .steps .sn,html[lang="ar"] .actions-list .an,html[lang="ar"] .update-strip .u-lab,
+html[lang="ar"] .op-model,html[lang="ar"] .exec .exec-lab,html[lang="ar"] .exec-kpi .ek-tap,
+html[lang="ar"] .exec-foot .ef-lab,html[lang="ar"] .exec-six .n,html[lang="ar"] .detail-divider,
+html[lang="ar"] .btn,html[lang="ar"] .lh-status,html[lang="ar"] .lh-k,html[lang="ar"] .hl-reset,
+html[lang="ar"] .hl-sl label,html[lang="ar"] .hl-det .k,html[lang="ar"] .hl-mode-note,
+html[lang="ar"] header.hero .kicker,html[lang="ar"] .hl-action strong,html[lang="ar"] .tag,
+html[lang="ar"] .tag-modelled,html[lang="ar"] .tag-measured,html[lang="ar"] .tag-estimated,
+html[lang="ar"] .tag-illustrative,html[lang="ar"] th{font-weight:600}
+html[lang="ar"] .vb-cap small{font-weight:500}
+html[lang="ar"] .exec-kpi .ek-num{font-weight:600}
+html[lang="ar"] .bench-verdict,html[lang="ar"] .hl-tag,html[lang="ar"] .hl-pill,
+html[lang="ar"] .hl-mode-badge{font-weight:700}
+/* League Health light surfaces: the dashboard is a light page in both colour
+   schemes, so these cards stay light and colourful like the rest of it,
+   including on dark-mode devices. Status meaning is unchanged: composite
+   40 keeps its red score tile, Saudi 53 its amber, pills and actions keep
+   their red/amber/green tints. */
+#healthLive .hl-exec,#healthLive .hl-note{background:#ffffff;color:var(--ink)}
+#healthLive .hl-card{
+  background:#ffffff;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--accent)) 11%,#ffffff),#ffffff 58%);
+  border-top:4px solid var(--c,var(--accent));color:var(--ink)}
+#healthLive .hl-whatif{
+  background:#f2f8f1;
+  background:linear-gradient(160deg,#eaf5ec,#ffffff 62%,#fdf8e7);color:var(--ink)}
+#healthLive .hl-legal{background:#eef4fb;color:var(--ink-2)}
+#healthLive .hl-sl{background:#ffffff;border:1px solid var(--line);
+  border-top:4px solid var(--accent);color:var(--ink)}
+#healthLive .hl-sliders .hl-sl:nth-child(2n){border-top-color:var(--navy)}
+#healthLive .hl-sliders .hl-sl:nth-child(3n){border-top-color:var(--gold-bright)}
+#healthLive .hl-sl label{color:var(--ink)}
+#healthLive .hl-sl output{color:var(--accent-2)}
+#healthLive .hl-sl input[type=range]{accent-color:var(--accent)}
+#healthLive .hl-saudi-readout{background:#ffffff;border:1px solid var(--line);
+  border-top:4px solid var(--gold-bright);color:var(--ink)}
+#healthLive .hl-card h3,#healthLive .hl-exec h3,#healthLive .hl-whatif h3,
+#healthLive .hl-note h3,#healthLive .hl-val,#healthLive .hl-saudi-group{color:var(--ink)}
+#healthLive .hl-sub,#healthLive .hl-target,#healthLive .hl-exec p,
+#healthLive .hl-whatif>p,#healthLive .hl-saudi-readout p{color:var(--ink-2)}
+#healthLive .hl-scale,#healthLive .hl-owner,#healthLive .hl-base{color:#46584c}
+.lh-pillar{background:#ffffff;color:var(--ink)}
+@media (prefers-color-scheme:dark){
+  #healthLive .hl-exec,#healthLive .hl-note,#healthLive .hl-saudi-readout{background:#ffffff}
+  #healthLive .hl-card{background:#ffffff;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--accent)) 11%,#ffffff),#ffffff 58%)}
+  #healthLive .hl-whatif{background:#f2f8f1;
+    background:linear-gradient(160deg,#eaf5ec,#ffffff 62%,#fdf8e7)}
+  #healthLive .hl-legal{background:#eef4fb}
+  #healthLive .hl-sl{background:#ffffff}
+  .lh-pillar{background:#ffffff}
+}
 </style>
 </body>
 </html>
