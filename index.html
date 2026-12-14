@@ -3507,6 +3507,24 @@ section[id]{scroll-margin-top:110px}
       });
       btn.querySelector("span").textContent=open?"More detail":"Less detail";
     });
+    /* In-page links to a hidden secondary panel expand it first, then scroll. */
+    page.querySelectorAll('a[href^="#"]').forEach(function(link){
+      var target=document.getElementById(link.getAttribute("href").slice(1));
+      if(!target||target===page||!page.contains(target))return;
+      if(!target.closest(".secondary-hidden,.secondary-shown"))return;
+      link.addEventListener("click",function(ev){
+        ev.preventDefault();
+        if(btn.getAttribute("aria-expanded")!=="true")btn.click();
+        try{history.replaceState(null,"","#"+target.id);}catch(e){}
+        requestAnimationFrame(function(){
+          var nav=document.querySelector("nav.tabs");
+          var offset=(nav?nav.offsetHeight:0)+12;
+          var y=target.getBoundingClientRect().top+(window.scrollY||0)-offset;
+          var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({top:Math.max(0,y),behavior:reduced?"auto":"smooth"});
+        });
+      });
+    });
   });
 })();
 </script>
@@ -5351,6 +5369,8 @@ td.team{padding-top:12px;padding-bottom:12px}
 @media (prefers-reduced-motion:reduce){.kpi .num{animation:none!important}}
 .crest-bank{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 html[lang="ar"] .vs{font-family:var(--font-ar)}
+html[lang="ar"] .vb-cap small{font-family:var(--font-ar);font-weight:500;line-height:1.8}
+html[lang="ar"] .method h3{font-family:var(--font-ar);font-weight:700;letter-spacing:0;line-height:1.5}
 </style>
 </body>
 </html>
